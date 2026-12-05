@@ -1,0 +1,10 @@
+python -m unittest discover -s backend/v4/testes  (03/12/2026, após os ajustes finais)
+----------------------------------------------------------------------
+Ran 108 tests in 94.813s
+
+OK
+test_funcionario_migrado_recebe_as_consultas_da_v3_como_concessoes_explicitas (test_migracao_v3_v4.TestPermissoesMigradas.test_funcionario_migrado_recebe_as_consultas_da_v3_como_concessoes_explicitas) ... ok
+test_permissoes_migradas_sao_efetivas_e_revogaveis_pelo_gerente (test_migracao_v3_v4.TestPermissoesMigradas.test_permissoes_migradas_sao_efetivas_e_revogaveis_pelo_gerente) ... ok
+Ran 13 tests in 9.465s
+OK
+test_nome_duplicado_de_vacina_e_medicamento (test_etapa3.TestMensagensCadastrosSanitarios.test_nome_duplicado_de_vacina_e_medicamento) ... ok

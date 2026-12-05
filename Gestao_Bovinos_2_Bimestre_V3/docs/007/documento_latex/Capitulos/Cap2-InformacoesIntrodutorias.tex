@@ -1,0 +1,72 @@
+\chapter{Informações Introdutórias do Projeto} \label{informações_introdutórias_do_projeto}
+
+\section{Tema}
+Gestão pecuária: desenvolvimento de um sistema de software para controle, gerenciamento e acompanhamento do histórico individual de bovinos, visando à organização das informações, à rastreabilidade dos animais e à otimização dos processos administrativos e operacionais das propriedades rurais.
+
+\section{Objetivos do Projeto}
+O projeto tem como objetivo desenvolver um sistema informatizado de gestão pecuária, destinado ao controle e acompanhamento individual dos bovinos de uma propriedade rural. O sistema centraliza as informações de cadastro dos animais, manejo, vacinação, administração de medicamentos, reprodução, lactação, controle de pastagens e movimentação do rebanho, proporcionando organização, segurança e disponibilidade das informações para a tomada de decisões.
+
+\subsection{Objetivo Geral}
+Desenvolver um sistema \textit{web} para controle e acompanhamento do histórico individual de bovinos, permitindo o gerenciamento integrado das informações do rebanho, das atividades de manejo, das pastagens, das vacinações e dos usuários responsáveis pelas operações realizadas na propriedade rural.
+
+\subsection{Objetivos Específicos}
+\begin{itemize}
+    \item Desenvolver uma interface intuitiva, organizada e de fácil utilização;
+    \item Permitir o cadastro, a consulta e a atualização das informações individuais dos bovinos;
+    \item Centralizar o histórico de manejo, vacinação, reprodução, lactação e administração de medicamentos;
+    \item Possibilitar o gerenciamento das pastagens, considerando sua capacidade e ocupação;
+    \item Permitir a alocação e a movimentação individual ou coletiva dos bovinos entre pastagens próprias e alugadas;
+    \item Controlar as vacinações realizadas e pendentes, com registro individual ou coletivo;
+    \item Registrar a administração de medicamentos e vermífugos, identificando o animal, o produto, a data e o responsável;
+    \item Implementar autenticação, autorização e controle de acesso dos usuários;
+    \item Permitir o gerenciamento de funcionários e a atribuição de permissões e atividades;
+    \item Garantir a persistência, a integridade e a consistência das informações armazenadas;
+    \item Desenvolver a comunicação entre o \textit{front-end} e o \textit{back-end} por meio de uma API REST;
+    \item Realizar testes e validações das funcionalidades implementadas.
+\end{itemize}
+
+\subsection{Delimitação e Descrição do Problema}
+Na propriedade atendida, as informações dos animais eram anotadas manualmente e em meios diferentes. Na reunião de levantamento (Ata 01), a principal dificuldade relatada foi saber quantos bovinos precisam ser vacinados em determinado período. A partir dela foram identificados outros problemas do dia a dia: não se sabe com segurança em qual pasto está cada animal nem quantos animais cabem em cada pasto; o histórico de vacinas, medicamentos e manejos de um animal fica espalhado ou se perde; e não há registro de qual funcionário realizou cada procedimento.
+
+O escopo do projeto está delimitado ao gerenciamento dos bovinos, das pastagens, das movimentações, das vacinações, dos procedimentos de manejo, dos medicamentos, dos funcionários e dos usuários do sistema. Gestão financeira, controle nutricional avançado, pesagem, produção leiteira, identificação por RFID e relatórios gerenciais avançados ficaram fora desta versão (Seção \ref{escopo_projeto}).
+
+\subsection{Justificativa}
+O problema do negócio é a falta de informação confiável na hora de decidir. Sem saber quais animais estão com vacina pendente, o proprietário vacina a mais ou deixa de vacinar; sem saber a ocupação dos pastos, coloca animais além da capacidade; e sem histórico individual, não consegue responder o que foi feito com um animal, quando e por quem.
+
+O sistema resolve esses pontos da seguinte forma: cada bovino tem uma ficha com todo o seu histórico; as vacinações pendentes, os reforços e os atrasos aparecem em listas e notificações; a movimentação entre pastos respeita a capacidade e mostra as vagas; e cada registro guarda o usuário responsável, com permissões definidas pelo gerente. Assim, a informação que antes dependia de anotações passa a estar em um único lugar, disponível no computador e no celular.
+
+\subsection{Método do Trabalho}
+Foi adotada uma abordagem iterativa e incremental \cite{sommerville2016,pressman2020}: a cada ciclo, os requisitos foram revisados, os protótipos ajustados e as funcionalidades implementadas e testadas. O trabalho foi organizado em dois bimestres e nas etapas de planejamento, elicitação de requisitos, análise, prototipação, modelagem em UML \cite{omg2017uml}, implementação, testes e documentação. A comunicação entre as camadas segue o estilo REST \cite{fielding2000}. As tecnologias utilizadas estão descritas na Seção \ref{sec:ambiente}.
+
+\subsection{Glossário}
+
+\begin{longtable}{|l|p{11cm}|}
+     \hline
+         \textbf{TERMOS}      &  \textbf{DESCRIÇÃO}\\  \hline
+         API REST             &  Interface de comunicação baseada nos princípios REST, utilizada para disponibilizar e manipular os recursos da aplicação. \\ \hline
+         Autenticação         &  Verificação da identidade do usuário que solicita acesso ao sistema. \\ \hline
+         Autorização          &  Verificação das permissões de acesso de um usuário autenticado. \\ \hline
+         \textit{Back-end}    &  Camada responsável pelo processamento das informações, pelas regras de negócio e pela comunicação com o banco de dados. \\ \hline
+         Bovino               &  Animal do rebanho, identificado individualmente no sistema. \\ \hline
+         Brinco               &  Dispositivo de identificação individual dos bovinos. \\ \hline
+         CRUD                 &  Sigla para as ações de incluir, consultar, alterar e excluir dados no sistema. \\ \hline
+         Elicitação           &  Processo de identificação e compreensão das necessidades e requisitos das partes interessadas. \\ \hline
+         Estorno              &  Operação que desfaz uma movimentação, devolvendo o animal à posição anterior e preservando o registro original. \\ \hline
+         \textit{Front-end}   &  Camada da aplicação responsável pela interface e pela interação com o usuário. \\ \hline
+         Funcionário          &  Pessoa que trabalha na propriedade; pode ter ou não acesso ao sistema, conforme decisão do gerente. \\ \hline
+         Gerente              &  Proprietário ou responsável pela propriedade, com todas as permissões do sistema. \\ \hline
+         Gerenciar            &  Inclui as ações de Incluir, Consultar, Alterar, Inativar e Reativar. Neste projeto não há exclusão definitiva: o registro é inativado, cancelado ou anulado. \\ \hline
+         Histórico Individual &  Conjunto de registros associados a um bovino: dados cadastrais, movimentações, vacinações e manejos. \\ \hline
+         Lactação             &  Período de produção de leite de uma fêmea bovina após o parto. \\ \hline
+         Manejo               &  Procedimento realizado com o animal: cuidados diários, lactação, reprodução, medicamento ou vermífugo. \\ \hline
+         Movimentação         &  Registro da alocação ou transferência de um ou mais bovinos para um pasto. \\ \hline
+         Pastagem (Pasto)     &  Área destinada à permanência e à alimentação dos bovinos, própria ou alugada. \\ \hline
+         Rastreabilidade      &  Capacidade de identificar e acompanhar o histórico e as movimentações de um animal. \\ \hline
+         Regras de Negócio    &  Validações e restrições que determinam o funcionamento das operações do sistema. \\ \hline
+         Retificação          &  Correção excepcional, autorizada pelo gerente, de uma venda, morte ou identificação registrada. \\ \hline
+         \textit{Stakeholder} &  Parte interessada no projeto. \\ \hline
+         Vacinação            &  Aplicação ou agendamento de vacina em um ou mais bovinos. \\ \hline
+         Vermifugação         &  Administração de produto para controle de parasitas internos dos animais. \\ \hline
+    \caption{Glossário Utilizado no Trabalho.}
+    \label{tab:glossario}
+\end{longtable}

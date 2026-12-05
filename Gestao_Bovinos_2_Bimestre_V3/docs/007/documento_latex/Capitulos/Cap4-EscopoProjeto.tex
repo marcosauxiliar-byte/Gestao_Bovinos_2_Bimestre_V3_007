@@ -1,0 +1,206 @@
+\chapter{Visão e Escopo do Projeto} \label{escopo_projeto}
+
+\section{Visão do Projeto}
+
+Para a propriedade rural que precisa controlar o rebanho de forma individual, o Sistema para Controle e Acompanhamento do Histórico Individual de Bovinos, denominado Gestão de Bovinos, é uma aplicação \textit{web} que centraliza o cadastro dos animais, as pastagens, as movimentações, a sanidade, a equipe e as atividades da fazenda.
+
+\subsection{Descrição do Software}
+
+O sistema contempla o cadastro individual dos animais, o controle de pastos, as movimentações, a vacinação, o manejo sanitário, os medicamentos, os funcionários, as atividades, as permissões de acesso, o histórico individual e as notificações. A arquitetura utiliza \textit{front-end} em React, TypeScript e CSS, integrado a um \textit{back-end} em Python orientado a objetos, com serviços REST e banco de dados relacional SQLite.
+
+\subsection{Objetivo do Software}
+
+Auxiliar o proprietário rural e seus funcionários no controle individual dos bovinos, no acompanhamento das atividades da propriedade e na identificação de pendências operacionais e sanitárias, proporcionando organização, rastreabilidade e segurança das informações.
+
+\subsection{Diferencial em Relação a outros Sistemas}
+
+Os diferenciais pretendidos são: histórico individual centralizado de cada bovino; movimentação individual e coletiva com controle de capacidade e ocupação dos pastos; identificação dos animais pendentes de alocação; vacinação individual e coletiva com regras de sexo, idade, dose única e intervalo; cadastro de funcionários com acesso opcional e permissões individuais; central de notificações; e preservação dos registros, sem exclusão definitiva. Esses diferenciais não resultam de uma análise comparativa formal de concorrentes.
+
+\subsection{Vantagens do Software}
+
+Redução dos registros manuais; facilidade na localização das informações; melhor acompanhamento sanitário dos animais; controle das atividades dos funcionários; identificação de pendências; redução de inconsistências cadastrais; preservação do histórico das operações; e acesso por diferentes dispositivos.
+
+\section{Especificação dos Requisitos do Sistema}
+
+\subsection{Requisitos Funcionais}
+
+\begin{longtable}{|l|p{10.7cm}|l|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &   \cellcolor{gray!72}\textbf{DESCRIÇÃO}   & \cellcolor{gray!72}\textbf{STATUS}\\ \hline
+         RF-01  &  Gerenciar bovinos: cadastrar, pesquisar, consultar a ficha, editar, inativar e reativar bovinos; registrar venda e morte; retificar venda, morte ou identificação (somente o gerente). O cadastro inicial não possui pasto.  &  Em andamento. \\ \hline
+         RF-02  &  Gerenciar manejo: registrar cuidados diários, lactação, reprodução, medicamentos, vermífugos e outros procedimentos de um bovino; consultar os registros por categoria e anular um registro.  &  Em andamento. \\ \hline
+         RF-03  &  Gerenciar pastos: cadastrar, consultar, editar, inativar e reativar pastos próprios ou alugados, controlando a capacidade e a ocupação.  &  Em andamento. \\ \hline
+         RF-04  &  Movimentar bovinos: pesquisar e selecionar um ou mais bovinos, alocá-los ou transferi-los para um pasto de destino informando data e motivo, consultar o histórico de movimentações e estornar a última movimentação de um animal.  &  Em andamento. \\ \hline
+         RF-05  &  Gerenciar vacinações: gerenciar tipos de vacina; registrar aplicações e agendamentos individuais ou coletivos; consultar pendentes, aplicadas e reforços; aplicar ou cancelar agendamentos e anular aplicações.  &  Em andamento. \\ \hline
+         RF-06  &  Gerenciar medicamentos: cadastrar, consultar, editar, inativar e reativar medicamentos e vermífugos, com princípio ativo, apresentação, unidade de dose e carências.  &  Finalizado. \\ \hline
+         RF-07  &  Gerenciar funcionários: cadastrar funcionários com ou sem acesso ao sistema, editar, inativar e reativar; conceder e revogar acesso; configurar permissões individuais; gerar e reenviar convites.  &  Em andamento. \\ \hline
+         RF-08  &  Gerenciar atividades: distribuir uma atividade a um funcionário (descrição, responsável e prazo); lançar uma atividade já realizada (executor e data de execução); consultar as atividades pendentes, concluídas e canceladas; concluir e cancelar atividades.  &  Finalizado. \\ \hline
+         RF-09  &  Consultar histórico: consultar, com filtros por bovino, descrição, responsável e tipo de evento, o registro das operações da propriedade (cadastros, movimentações, vacinações, manejos e baixas), com data, usuário e ação.  &  Em andamento. \\ \hline
+         RF-10  &  Gerenciar autenticação e configurações: cadastrar o gerente e a propriedade, entrar, sair, aceitar convite (cadastro de senha do funcionário), consultar os dados da conta, alterar a senha e alterar o nome da propriedade (somente o gerente).  &  Em andamento. \\ \hline
+         RF-11  &  Consultar painel de controle: apresentar os indicadores do rebanho, das vacinações, da equipe, das atividades e da ocupação dos pastos, calculados a partir dos registros.  &  Em andamento. \\ \hline
+         RF-12  &  Gerenciar notificações: gerar alertas de pendências e eventos conforme as permissões do usuário, filtrar por prioridade, leitura e situação e marcar como lida uma ou todas as notificações.  &  Em andamento. \\ \hline
+    \caption{Requisitos funcionais do sistema.}
+    \label{tab:rf}
+\end{longtable}
+
+O status ``Finalizado'' indica a aprovação dos cenários essenciais nos testes locais da equipe (Capítulo \ref{cap:testes}), sem implicar homologação pelo cliente. O RF-07 permanece em andamento pela ausência de configuração SMTP para o envio automático do convite.
+
+\subsection{Requisitos Não Funcionais}
+
+\subsubsection{\textit{Requisitos Não Funcionais - Segurança}}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|} \hline
+         \cellcolor{gray!72}\parbox[t]{1.75cm}{\textbf{ID}}  &   \cellcolor{gray!72}\parbox[t]{6.5cm}{\textbf{Descrição}}   & \cellcolor{gray!72}\parbox[t]{2.6cm}{\textbf{Status}} &  \cellcolor{gray!72}\parbox[t]{2cm}{\textbf{Prioridade}}\\ \hline
+         RNF-01             &   \parbox[t]{6.5cm}{Segurança e controle de acesso}              & Finalizado & Alta \\ \hline
+         \multicolumn{4}{|l|}{Premissas:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Todo acesso ao sistema deve ser individual e autenticado, e cada usuário só pode ver e alterar os dados da sua propriedade, de acordo com as permissões concedidas pelo gerente.\strut}} \\ \hline
+         \multicolumn{4}{|l|}{Detalhamento:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{A tela de login solicita e-mail e senha; a mensagem de erro é a mesma para e-mail inexistente e senha errada (MSGE-13). Após cinco falhas por e-mail (ou trinta por endereço IP) em quinze minutos, novas tentativas são bloqueadas (MSGE-17). As senhas têm de 8 a 128 caracteres e são armazenadas somente como derivação criptográfica (PBKDF2), nunca em texto puro. A alteração de senha exige a senha atual correta e encerra as demais sessões. As permissões são verificadas no \textit{back-end} em todas as operações (MSGE-22); a revogação do acesso invalida as sessões ativas. Credenciais e configurações de SMTP ficam em variáveis de ambiente, fora do código versionado. Os dados pessoais dos usuários e funcionários (nome, e-mail, telefone e CPF) são tratados conforme a LGPD \cite{brasil2018lgpd}. A recuperação de senha esquecida é um requisito futuro.\strut}} \\ \hline
+    \end{tabular}
+    \caption{Requisito não funcional RNF-01 -- Segurança e controle de acesso}
+\end{table}
+
+
+\subsubsection{\textit{Requisitos Não Funcionais - Qualidade}}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|} \hline
+         \cellcolor{gray!72}\parbox[t]{1.75cm}{\textbf{ID}}  &   \cellcolor{gray!72}\parbox[t]{6.5cm}{\textbf{Descrição}}   & \cellcolor{gray!72}\parbox[t]{2.6cm}{\textbf{Status}} &  \cellcolor{gray!72}\parbox[t]{2cm}{\textbf{Prioridade}}\\ \hline
+         RNF-02             &   \parbox[t]{6.5cm}{Usabilidade e responsividade}              & Finalizado & Alta \\ \hline
+         \multicolumn{4}{|l|}{Premissas:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{A interface deve ser em português, com navegação consistente entre os módulos, e utilizável em computadores e dispositivos móveis.\strut}} \\ \hline
+         \multicolumn{4}{|l|}{Detalhamento:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Menu lateral com os módulos permitidos ao usuário; campos obrigatórios marcados com asterisco; mensagens de sucesso, confirmação, erro e informação padronizadas (Seção \ref{sec:mensagens}); listas de bovinos exibidas somente após pesquisa ou filtro; telas verificadas nas larguras de 360, 768 e 1366 pixels.\strut}} \\ \hline
+    \end{tabular}
+    \caption{Requisito não funcional RNF-02 -- Usabilidade e responsividade}
+\end{table}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|} \hline
+         \cellcolor{gray!72}\parbox[t]{1.75cm}{\textbf{ID}}  &   \cellcolor{gray!72}\parbox[t]{6.5cm}{\textbf{Descrição}}   & \cellcolor{gray!72}\parbox[t]{2.6cm}{\textbf{Status}} &  \cellcolor{gray!72}\parbox[t]{2cm}{\textbf{Prioridade}}\\ \hline
+         RNF-03             &   \parbox[t]{6.5cm}{Persistência e integridade dos dados}              & Finalizado & Alta \\ \hline
+         \multicolumn{4}{|l|}{Premissas:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{As informações devem ser armazenadas em banco de dados relacional e preservadas após o reinício do sistema.\strut}} \\ \hline
+         \multicolumn{4}{|l|}{Detalhamento:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Banco SQLite com chaves primárias e estrangeiras, restrições \textit{CHECK}, \textit{triggers} e transações. Movimentações e vacinações coletivas são atômicas: se um animal falhar, nenhum é gravado. Não existe exclusão definitiva (MSGE-24); utilizam-se inativação, cancelamento, anulação, estorno ou retificação.\strut}} \\ \hline
+    \end{tabular}
+    \caption{Requisito não funcional RNF-03 -- Persistência e integridade dos dados}
+\end{table}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|} \hline
+         \cellcolor{gray!72}\parbox[t]{1.75cm}{\textbf{ID}}  &   \cellcolor{gray!72}\parbox[t]{6.5cm}{\textbf{Descrição}}   & \cellcolor{gray!72}\parbox[t]{2.6cm}{\textbf{Status}} &  \cellcolor{gray!72}\parbox[t]{2cm}{\textbf{Prioridade}}\\ \hline
+         RNF-04             &   \parbox[t]{6.5cm}{Arquitetura e manutenção}              & Finalizado & Alta \\ \hline
+         \multicolumn{4}{|l|}{Premissas:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{O \textit{back-end} deve ser desenvolvido com programação orientada a objetos e separação de responsabilidades.\strut}} \\ \hline
+         \multicolumn{4}{|l|}{Detalhamento:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Camadas de controladores (rotas), serviços (regras de negócio), repositórios (acesso a dados) e validação (esquemas de campos), com módulos separados de autenticação, rebanho, pastos, sanidade, equipe, atividades, consultas e notificações (Seção \ref{sec:classes}).\strut}} \\ \hline
+    \end{tabular}
+    \caption{Requisito não funcional RNF-04 -- Arquitetura e manutenção}
+\end{table}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|} \hline
+         \cellcolor{gray!72}\parbox[t]{1.75cm}{\textbf{ID}}  &   \cellcolor{gray!72}\parbox[t]{6.5cm}{\textbf{Descrição}}   & \cellcolor{gray!72}\parbox[t]{2.6cm}{\textbf{Status}} &  \cellcolor{gray!72}\parbox[t]{2cm}{\textbf{Prioridade}}\\ \hline
+         RNF-05             &   \parbox[t]{6.5cm}{Comunicação REST e JSON}              & Finalizado & Alta \\ \hline
+         \multicolumn{4}{|l|}{Premissas:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{O \textit{front-end} e o \textit{back-end} devem se comunicar por uma API REST sobre HTTP, com dados em JSON.\strut}} \\ \hline
+         \multicolumn{4}{|l|}{Detalhamento:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Endpoints com métodos GET, POST, PATCH e PUT, códigos de resposta padronizados (200, 201, 400, 401, 403, 404, 409, 429) e corpo JSON de no máximo 64 KB (MSGE-31 e MSGE-32).\strut}} \\ \hline
+    \end{tabular}
+    \caption{Requisito não funcional RNF-05 -- Comunicação REST e JSON}
+\end{table}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|} \hline
+         \cellcolor{gray!72}\parbox[t]{1.75cm}{\textbf{ID}}  &   \cellcolor{gray!72}\parbox[t]{6.5cm}{\textbf{Descrição}}   & \cellcolor{gray!72}\parbox[t]{2.6cm}{\textbf{Status}} &  \cellcolor{gray!72}\parbox[t]{2cm}{\textbf{Prioridade}}\\ \hline
+         RNF-06             &   \parbox[t]{6.5cm}{Desempenho}              & Finalizado & Média \\ \hline
+         \multicolumn{4}{|l|}{Premissas:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{As consultas essenciais devem responder em até dois segundos, em ambiente e volume controlados.\strut}} \\ \hline
+         \multicolumn{4}{|l|}{Detalhamento:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Consultas com filtros, índices no banco de dados e paginação, evitando o carregamento desnecessário de registros.\strut}} \\ \hline
+    \end{tabular}
+    \caption{Requisito não funcional RNF-06 -- Desempenho}
+\end{table}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|} \hline
+         \cellcolor{gray!72}\parbox[t]{1.75cm}{\textbf{ID}}  &   \cellcolor{gray!72}\parbox[t]{6.5cm}{\textbf{Descrição}}   & \cellcolor{gray!72}\parbox[t]{2.6cm}{\textbf{Status}} &  \cellcolor{gray!72}\parbox[t]{2cm}{\textbf{Prioridade}}\\ \hline
+         RNF-07             &   \parbox[t]{6.5cm}{Portabilidade e implantação}              & Em andamento & Alta \\ \hline
+         \multicolumn{4}{|l|}{Premissas:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{O sistema deve poder ser implantado de forma padronizada, com armazenamento persistente e cópia de segurança.\strut}} \\ \hline
+         \multicolumn{4}{|l|}{Detalhamento:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Imagem Docker com volume persistente para o banco, configuração por variáveis de ambiente e procedimento de \textit{backup} e restauração. A execução do contêiner e a publicação com HTTPS ainda não foram validadas.\strut}} \\ \hline
+    \end{tabular}
+    \caption{Requisito não funcional RNF-07 -- Portabilidade e implantação}
+\end{table}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|} \hline
+         \cellcolor{gray!72}\parbox[t]{1.75cm}{\textbf{ID}}  &   \cellcolor{gray!72}\parbox[t]{6.5cm}{\textbf{Descrição}}   & \cellcolor{gray!72}\parbox[t]{2.6cm}{\textbf{Status}} &  \cellcolor{gray!72}\parbox[t]{2cm}{\textbf{Prioridade}}\\ \hline
+         RNF-08             &   \parbox[t]{6.5cm}{Testabilidade e auditoria}              & Finalizado & Alta \\ \hline
+         \multicolumn{4}{|l|}{Premissas:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{As regras de negócio e de segurança devem ser cobertas por testes automatizados, e as operações relevantes devem ser auditáveis.\strut}} \\ \hline
+         \multicolumn{4}{|l|}{Detalhamento:} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Testes automatizados do \textit{back-end} (\textit{unittest}) e roteiro de testes no navegador; registro de usuário, data, ação e propriedade em histórico e auditoria.\strut}} \\ \hline
+    \end{tabular}
+    \caption{Requisito não funcional RNF-08 -- Testabilidade e auditoria}
+\end{table}
+
+\clearpage
+\subsection{Requisitos Futuros}
+
+Gestão financeira: controlar receitas, despesas, custos e resultados da propriedade.
+
+Múltiplas propriedades: permitir que o mesmo proprietário gerencie diferentes fazendas com uma única conta.
+
+Estoque e insumos: controlar as entradas, as saídas e a disponibilidade de vacinas, medicamentos e demais produtos.
+
+Gestão nutricional e reprodutiva avançada: acompanhar alimentação, ciclos reprodutivos, genealogia e gestações.
+
+Pesagens e equipamentos: registrar a evolução do peso dos animais e avaliar a integração com balanças eletrônicas e identificação por RFID.
+
+Relatórios gerenciais: gerar relatórios personalizados e exportar as informações.
+
+Funcionamento \textit{offline}: permitir operações sem internet, com sincronização posterior.
+
+Recuperação de senha: recuperar o acesso mediante verificação segura de identidade e envio de e-mail.
+
+\section{Envolvidos no Desenvolvimento do Projeto (\textit{Stakeholders})}
+
+\subsection{Usuários Finais do Sistema e suas Características}
+
+\begin{longtable}{|l|p{3cm}|p{3cm}|p{3.5cm}|p{3cm}|}
+     \hline
+          \multicolumn{5}{|l|}{\cellcolor{gray!72}\textbf{Perfil da propriedade para a qual o sistema será desenvolvido}} \\ \hline
+          \cellcolor{gray!25}\textbf{ID}     & \cellcolor{gray!25}\textbf{Nome}     &    \cellcolor{gray!25}\textbf{Descrição do Papel desempenhado no sistema}   &   \cellcolor{gray!25}\textbf{Responsabilidades}   &   \cellcolor{gray!25}\textbf{Descrição de possíveis necessidades especiais em relação ao uso do sistema} \\ \hline
+          UF-01  &   Proprietário ou gerente (identificação preservada)  &   Responsável pela administração da propriedade. Papel: gerente.  &  Gerenciar pastos, vacinas, medicamentos, funcionários, permissões e atividades; consultar painel, histórico e auditoria; retificar registros.  &  Não se aplica. \\ \hline
+          UF-02  &   Funcionário com acesso (identificação preservada)  &   Usuário autenticado que executa as operações permitidas pelo gerente. Papel: funcionário.   &   Registrar manejos, vacinações, movimentações e atividades, conforme as permissões concedidas.   &   Não se aplica. \\ \hline
+    \caption{Usuários finais do sistema.}
+    \label{tab:usuarios}
+\end{longtable}
+
+O funcionário sem acesso ao sistema não é usuário final: ele pode ser responsável ou executor de atividades, mas o registro é feito pelo gerente ou por outro usuário autorizado.
+
+\subsection{Equipe de Desenvolvimento}
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{|l|p{3.1cm}|l|p{4cm}|p{2.4cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Nome}   &   \cellcolor{gray!72}\textbf{Função}   &   \cellcolor{gray!72}\textbf{Responsabilidade no Projeto}   &   \cellcolor{gray!72}\textbf{Contato}  \\ \hline
+         ED-01   &  Maria Eduarda de Oliveira Martins  &   Desenvolvedora   &   Levantamento de requisitos, desenvolvimento, prototipação, validação e documentação.   &   A informar. \\ \hline
+         ED-02   &  Marcos Antônio dos Santos de Lima  &   Desenvolvedor   &   Desenvolvimento, arquitetura, integração, testes, documentação e preparação do ambiente de publicação.   &   A informar. \\ \hline
+    \end{tabular}
+    \caption{Equipe de desenvolvimento.}
+    \label{tab:equipe}
+\end{table}
+
+Orientação acadêmica: Prof. Vanderlei Sousa da Silva, disciplina de Fábrica de Software I.

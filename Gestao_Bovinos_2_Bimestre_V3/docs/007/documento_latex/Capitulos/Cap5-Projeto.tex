@@ -1,0 +1,892 @@
+\chapter{Projeto} \label{projeto}
+
+\section{Protótipos}
+
+Os protótipos correspondem às telas da versão atual do sistema, capturadas sem o menu lateral para destacar somente a área de cada requisito. Os dados exibidos são fictícios.
+
+\subsection{Protótipo RF-10 - Gerenciar Autenticação - Entrar}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Tela de login.}
+    \includegraphics[width=0.95\textwidth,height=0.4\textheight,keepaspectratio]{img/01-login.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:login}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         E-mail & E-mail da conta & 254 & Sim & E-mail & Formato de e-mail. \\ \hline
+         Senha & Senha da conta & 128 & Sim & Senha & Máx. 128 caracteres. \\ \hline
+    \caption{Campos -- Gerenciar Autenticação - Entrar.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Entrar & Autentica o usuário e abre o painel de controle. & Credenciais válidas (MSGE-13, MSGE-15, MSGE-17). \\ \hline
+         Sou gerente e quero cadastrar minha propriedade & Abre o cadastro do gerente e da propriedade. & Nenhuma. \\ \hline
+         Recebi um convite de funcionário & Abre o cadastro de senha do funcionário convidado. & Nenhuma. \\ \hline
+    \caption{Comandos -- Gerenciar Autenticação - Entrar.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-10 - Gerenciar Autenticação - Cadastro do gerente e da propriedade}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Cadastro do gerente e da propriedade.}
+    \includegraphics[width=0.95\textwidth,height=0.5\textheight,keepaspectratio]{img/02-cadastro-gerente.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:cadgerente}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Seu nome & Nome do gerente & 100 & Sim & Texto & Máx. 100 caracteres. \\ \hline
+         Nome da fazenda & Nome da propriedade & 100 & Sim & Texto & Máx. 100 caracteres. \\ \hline
+         E-mail & E-mail de acesso & 254 & Sim & E-mail & Único no sistema (MSGE-19). \\ \hline
+         Senha & Senha de acesso & 128 & Sim & Senha & 8 a 128 caracteres (MSGE-21). \\ \hline
+         Confirme a senha & Confirmação da senha & 128 & Sim & Senha & Igual à senha (MSGE-01). \\ \hline
+    \caption{Campos -- Gerenciar Autenticação - Cadastro do gerente e da propriedade.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Cadastrar e entrar & Cria a propriedade e a conta do gerente e abre o painel. & Campos obrigatórios válidos. \\ \hline
+         Já tenho conta -- entrar & Volta para a tela de login. & Nenhuma. \\ \hline
+    \caption{Comandos -- Gerenciar Autenticação - Cadastro do gerente e da propriedade.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-10 - Gerenciar Autenticação - Cadastro de senha do funcionário (aceite de convite)}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Cadastro de senha do funcionário convidado.}
+    \includegraphics[width=0.95\textwidth,height=0.5\textheight,keepaspectratio]{img/03-convite.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:convite}
+\end{figure}
+
+Esta tela não cadastra o funcionário: o cadastro é feito pelo gerente (RF-07). Aqui o funcionário convidado apenas cria a sua senha de acesso.
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Seu nome & Nome do funcionário & 100 & Sim & Texto & Máx. 100 caracteres. \\ \hline
+         E-mail & E-mail do convite & 254 & Sim & E-mail & Igual ao e-mail do convite. \\ \hline
+         Senha & Senha que o funcionário vai usar & 128 & Sim & Senha & 8 a 128 caracteres. \\ \hline
+         Confirme a senha & Confirmação da senha & 128 & Sim & Senha & Igual à senha (MSGE-01). \\ \hline
+         Código de convite & Código recebido do gerente & 100 & Sim & Texto & Válido por 48 horas e de uso único (MSGE-18). \\ \hline
+    \caption{Campos -- Gerenciar Autenticação - Cadastro de senha do funcionário (aceite de convite).}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Cadastrar e entrar & Cria a senha do funcionário, vincula a conta ao cadastro dele e abre o painel. & Convite válido. \\ \hline
+    \caption{Comandos -- Gerenciar Autenticação - Cadastro de senha do funcionário (aceite de convite).}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-11 - Consultar Painel de Controle}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Painel de controle.}
+    \includegraphics[width=0.95\textwidth,height=0.75\textheight,keepaspectratio]{img/04-painel.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:painel}
+\end{figure}
+
+A tela apresenta somente indicadores de consulta, sem campos de preenchimento.
+
+\subsubsection{Descrição dos Campos}
+
+A tela não possui campos de preenchimento.
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Cartões de indicador & Abrem a lista correspondente (por exemplo, bovinos pendentes de alocação). & Conforme as permissões. \\ \hline
+         Atualizar & Recarrega os indicadores. & Nenhuma. \\ \hline
+         Atalhos (+ Cadastrar bovino, Movimentar bovinos, Registrar vacinação, Registrar manejo, Distribuir atividade) & Abrem a tela da operação. & Exibidos conforme as permissões. \\ \hline
+         Ver todas & Abre a central de notificações. & Nenhuma. \\ \hline
+    \caption{Comandos -- Consultar Painel de Controle.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-01 - Gerenciar Bovinos - Pesquisa de bovinos}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Pesquisa de bovinos.}
+    \includegraphics[width=0.95\textwidth,height=0.5\textheight,keepaspectratio]{img/05-bovinos.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:bovinos}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Pesquisa & Identificação, marca ou raça & 60 & Não & Texto & A lista só é exibida após pesquisa ou filtro. \\ \hline
+         Grupo & Condição cadastral & N/A & Não & Rebanho atual, Vendidos, Mortos, Inativos, Todos & Filtro. \\ \hline
+         Sexo / Alocação / Pasto & Filtros complementares & N/A & Não & Seleção & Filtro. \\ \hline
+    \caption{Campos -- Gerenciar Bovinos - Pesquisa de bovinos.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Pesquisar & Aplica os filtros e lista os bovinos. & Nenhuma. \\ \hline
+         Limpar & Limpa os filtros. & Nenhuma. \\ \hline
+         + Novo bovino & Abre o cadastro de bovino. & Permissão bovinos.cadastrar. \\ \hline
+         Ficha & Abre a ficha do bovino. & Nenhuma. \\ \hline
+         Anterior / Próxima & Paginação dos resultados. & Desabilitado na primeira/última página. \\ \hline
+    \caption{Comandos -- Gerenciar Bovinos - Pesquisa de bovinos.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-01 - Gerenciar Bovinos - Cadastro de bovino}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Cadastro de bovino.}
+    \includegraphics[width=0.95\textwidth,height=0.4\textheight,keepaspectratio]{img/06-novo-bovino.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:novobovino}
+\end{figure}
+
+O pasto não é informado no cadastro: o bovino fica pendente de alocação até a primeira movimentação (RF-04).
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Identificação (brinco) & Número do brinco & 40 & Sim & Texto & Única na propriedade (MSGE-35). \\ \hline
+         Marca & Marca do animal & 60 & Sim & Texto & Máx. 60 caracteres. \\ \hline
+         Sexo & Sexo do animal & N/A & Sim & Fêmea, Macho & Lista fechada. \\ \hline
+         Raça & Raça do animal & 60 & Sim & Texto & Máx. 60 caracteres. \\ \hline
+         Data de nascimento & Nascimento & N/A & Sim & dd/mm/aaaa & Não pode ser futura (MSGE-03). \\ \hline
+         Peso (kg) & Peso atual & N/A & Sim & Decimal & Até 3000, duas casas decimais. \\ \hline
+    \caption{Campos -- Gerenciar Bovinos - Cadastro de bovino.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Salvar & Cadastra o bovino sem pasto e abre a ficha (MSGS-01). & Campos obrigatórios válidos. \\ \hline
+         Voltar & Volta para a pesquisa de bovinos. & Nenhuma. \\ \hline
+    \caption{Comandos -- Gerenciar Bovinos - Cadastro de bovino.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-01 - Gerenciar Bovinos - Ficha do bovino}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Ficha individual do bovino.}
+    \includegraphics[width=0.95\textwidth,height=0.5\textheight,keepaspectratio]{img/07-ficha-bovino.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:ficha}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Data (venda ou morte) & Data da baixa & N/A & Sim & dd/mm/aaaa & Não futura e não anterior ao nascimento (MSGE-41). \\ \hline
+         Motivo (venda, morte ou inativação) & Justificativa & 300 & Sim & Texto & 3 a 300 caracteres. \\ \hline
+         Campo (retificação) & Dado a corrigir & N/A & Sim & Condição, Identificação & Somente o gerente. \\ \hline
+         Valor novo (retificação) & Valor corrigido & 40 & Sim & Texto & Diferente do atual (MSGE-43). \\ \hline
+         Motivo (retificação) & Justificativa & 500 & Sim & Texto & Mínimo 10 caracteres. \\ \hline
+    \caption{Campos -- Gerenciar Bovinos - Ficha do bovino.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Editar & Habilita a edição de marca, sexo, raça, nascimento e peso. & Permissão bovinos.editar; cadastro ativo (MSGE-38). \\ \hline
+         Registrar venda / Registrar morte & Abre a confirmação da baixa (MSGC-01). & Permissões bovinos.venda / bovinos.morte. \\ \hline
+         Inativar cadastro / Reativar & Altera a situação do cadastro (MSGC-02). & Permissões bovinos.inativar / bovinos.reativar. \\ \hline
+         Retificar & Corrige venda, morte ou identificação (MSGC-03). & Exclusivo do gerente. \\ \hline
+         Abas Ocorrências, Movimentações, Vacinações, Manejo e medicamentos & Exibem o histórico individual. & Somente consulta. \\ \hline
+    \caption{Comandos -- Gerenciar Bovinos - Ficha do bovino.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-02 - Gerenciar Manejo}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Registro de manejo.}
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{img/08-manejo.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:manejo}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Pesquisa / situação & Localizar o bovino & 60 & Não & Texto e seleção & Filtro. \\ \hline
+         Bovino & Animal do procedimento & N/A & Sim & Seleção & Somente um animal. \\ \hline
+         Categoria & Tipo do manejo & N/A & Sim & Cuidados diários, Lactação, Reprodução, Medicamento, Vermífugo, Outro & Lista fechada. \\ \hline
+         Data & Data do procedimento & N/A & Sim & dd/mm/aaaa & Não futura; entre o nascimento e a baixa (MSGE-73). \\ \hline
+         Descrição do procedimento & O que foi feito & 500 & Sim & Texto & Máx. 500 caracteres. \\ \hline
+         Medicamento / vermífugo & Produto utilizado & N/A & Não & Seleção & Somente nas categorias Medicamento e Vermífugo; produto ativo. \\ \hline
+         Dose & Quantidade & N/A & Não & Decimal & 0 a 100000. \\ \hline
+         Unidade & Unidade da dose & N/A & Se houver dose & mL, mg, g, UI, dose, comprimido, outro & MSGE-72. \\ \hline
+         Via de aplicação & Via & 60 & Não & Texto & Máx. 60 caracteres. \\ \hline
+    \caption{Campos -- Gerenciar Manejo.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Pesquisar & Lista os bovinos. & Nenhuma. \\ \hline
+         Registrar manejo & Grava o procedimento (MSGS-13). & Um bovino selecionado. \\ \hline
+         Abas de categoria & Filtram os registros de manejo. & Nenhuma. \\ \hline
+         Anular & Anula o registro (MSGC-10). & Permissão manejos.anular. \\ \hline
+    \caption{Comandos -- Gerenciar Manejo.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-03 - Gerenciar Pastos}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Gerenciamento de pastos.}
+    \includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{img/09-pastos.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:pastos}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Nome & Nome do pasto & 60 & Sim & Texto & Único entre os ativos (MSGE-45). \\ \hline
+         Tipo & Posse da área & N/A & Não & Próprio, Alugado & Lista fechada. \\ \hline
+         Capacidade (cabeças) & Lotação máxima & N/A & Sim & Inteiro & 1 a 100000; na edição, não menor que a ocupação (MSGE-46). \\ \hline
+         Área (ha) & Área do pasto & N/A & Não & Decimal & Até 1000000. \\ \hline
+         Observações & Anotações & 500 & Não & Texto & Máx. 500 caracteres. \\ \hline
+         Mostrar inativos & Filtro da lista & N/A & Não & Caixa de seleção & Filtro. \\ \hline
+    \caption{Campos -- Gerenciar Pastos.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Salvar & Cadastra ou atualiza o pasto (MSGS-06). & Campos obrigatórios válidos. \\ \hline
+         Editar & Carrega o pasto no formulário. & Pasto ativo. \\ \hline
+         Inativar / Reativar & Altera a situação (MSGC-04). & Não inativar pasto ocupado (MSGE-47). \\ \hline
+         Movimentar bovinos & Abre a movimentação de pastos. & Nenhuma. \\ \hline
+    \caption{Comandos -- Gerenciar Pastos.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-04 - Movimentar Bovinos}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Movimentação de pastos.}
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{img/10-movimentacoes.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:movimentacao}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Pesquisa / situação / pasto & Localizar bovinos & 60 & Não & Texto e seleção & Filtro. \\ \hline
+         Bovinos selecionados & Animais a movimentar & N/A & Sim & Seleção múltipla & Ao menos um (MSGE-04). \\ \hline
+         Pasto de destino & Destino & N/A & Sim & Seleção (mostra as vagas) & Pasto ativo com vagas (MSGE-48, MSGE-50). \\ \hline
+         Data & Data da movimentação & N/A & Sim & dd/mm/aaaa & Não futura; não anterior ao nascimento. \\ \hline
+         Motivo & Justificativa & 300 & Sim & Texto & 3 a 300 caracteres. \\ \hline
+    \caption{Campos -- Movimentar Bovinos.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Pesquisar & Lista os bovinos. & Nenhuma. \\ \hline
+         Caixas de seleção & Selecionam os animais. & Animais ativos e vivos. \\ \hline
+         Movimentar N bovino(s) & Grava a movimentação de todo o lote (MSGS-10). & Destino ativo e capacidade suficiente. \\ \hline
+         Estornar & Desfaz a última movimentação do animal (MSGC-06). & Permissão movimentacoes.estornar. \\ \hline
+    \caption{Comandos -- Movimentar Bovinos.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-05 - Gerenciar Vacinações - Tipos de vacina}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Tipos de vacina.}
+    \includegraphics[width=0.95\textwidth,height=0.65\textheight,keepaspectratio]{img/11-tipos-vacina.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:tiposvacina}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Nome & Nome da vacina & 80 & Sim & Texto & Único entre as ativas (MSGE-56). \\ \hline
+         Sexo indicado & Sexo & N/A & Não & Fêmea, Macho, Ambos & Lista fechada. \\ \hline
+         Idade indicada & Descrição livre & 100 & Não & Texto & Máx. 100 caracteres. \\ \hline
+         Idade mínima / máxima (meses) & Faixa de idade & N/A & Não & Inteiro & 0 a 600; mínima não maior que máxima (MSGE-58). \\ \hline
+         Reforço a cada (dias) & Periodicidade & N/A & Não & Inteiro & 1 a 3650; proibido em dose única (MSGE-59). \\ \hline
+         Intervalo mínimo entre doses (dias) & Intervalo & N/A & Não & Inteiro & 1 a 3650. \\ \hline
+         Dose única & Aplicação única & N/A & Não & Caixa de seleção & --- \\ \hline
+         Observações & Anotações & 500 & Não & Texto & Máx. 500 caracteres. \\ \hline
+    \caption{Campos -- Gerenciar Vacinações - Tipos de vacina.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Salvar & Cadastra ou atualiza o tipo de vacina (MSGS-09). & Campos válidos. \\ \hline
+         Editar & Abre a edição do tipo de vacina. & Permissão vacinas.editar. \\ \hline
+         Inativar / Reativar & Altera a situação (MSGC-05). & Preserva o histórico. \\ \hline
+    \caption{Comandos -- Gerenciar Vacinações - Tipos de vacina.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-05 - Gerenciar Vacinações - Vacinar ou agendar}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Vacinar ou agendar.}
+    \includegraphics[width=0.95\textwidth,height=0.7\textheight,keepaspectratio]{img/12-vacinar.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:vacinar}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Vacinações pendentes (agendadas).}
+    \includegraphics[width=0.95\textwidth,height=0.4\textheight,keepaspectratio]{img/13-pendentes.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:pendentes}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Vacinações aplicadas.}
+    \includegraphics[width=0.95\textwidth,height=0.4\textheight,keepaspectratio]{img/14-aplicadas.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:aplicadas}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Reforços vencidos e a vencer.}
+    \includegraphics[width=0.95\textwidth,height=0.3\textheight,keepaspectratio]{img/15-reforcos.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:reforcos}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Modo & Aplicação direta ou agendamento & N/A & Sim & Opção & Define a data exigida. \\ \hline
+         Bovinos selecionados & Animais & N/A & Sim & Seleção múltipla & Ao menos um (MSGE-04). \\ \hline
+         Vacina & Tipo de vacina & N/A & Sim & Seleção & Vacina ativa (MSGE-06, MSGE-60). \\ \hline
+         Data de aplicação & Aplicação direta & N/A & Sim & dd/mm/aaaa & Não futura. \\ \hline
+         Data prevista & Agendamento & N/A & Sim & dd/mm/aaaa & Não passada. \\ \hline
+         Dose & Dose aplicada & 40 & Não & Texto & Ex.: 2 mL. \\ \hline
+         Lote do produto & Lote & 60 & Não & Texto & Máx. 60 caracteres. \\ \hline
+         Observações & Anotações & 500 & Não & Texto & Máx. 500 caracteres. \\ \hline
+    \caption{Campos -- Gerenciar Vacinações - Vacinar ou agendar.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Registrar aplicação (N) / Agendar (N) & Grava a operação para os N bovinos selecionados (MSGS-11). & Regras de sexo, idade, dose única e intervalo (MSGE-61 a MSGE-68). \\ \hline
+         Aplicar (Pendentes) & Registra a aplicação de um agendamento (MSGC-07). & Somente pendentes. \\ \hline
+         Cancelar (Pendentes) & Cancela o agendamento (MSGC-08). & Somente pendentes. \\ \hline
+         Anular (Aplicadas) & Anula a aplicação (MSGC-09). & Somente aplicadas. \\ \hline
+    \caption{Comandos -- Gerenciar Vacinações - Vacinar ou agendar.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-06 - Gerenciar Medicamentos}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Cadastro de medicamentos.}
+    \includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{img/16-medicamentos.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:medicamentos}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Nome comercial & Nome do produto & 80 & Sim & Texto & Único entre os ativos (MSGE-56). \\ \hline
+         Princípio ativo & Substância & 100 & Não & Texto & Máx. 100 caracteres. \\ \hline
+         Apresentação & Embalagem & 100 & Não & Texto & Máx. 100 caracteres. \\ \hline
+         Unidade da dose & Unidade & N/A & Não & mL, mg, g, UI, dose, comprimido, outro & Lista fechada. \\ \hline
+         Carência carne / leite (dias) & Carências & N/A & Não & Inteiro & 0 a 3650. \\ \hline
+         Observações & Anotações & 500 & Não & Texto & Máx. 500 caracteres. \\ \hline
+    \caption{Campos -- Gerenciar Medicamentos.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Salvar & Cadastra ou atualiza o medicamento (MSGS-09). & Nome obrigatório. \\ \hline
+         Editar & Carrega o medicamento no formulário. & Permissão medicamentos.editar. \\ \hline
+         Inativar / Reativar & Altera a situação (MSGC-05). & Preserva o histórico. \\ \hline
+    \caption{Comandos -- Gerenciar Medicamentos.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-07 - Gerenciar Funcionários - Equipe}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Equipe da propriedade.}
+    \includegraphics[width=0.95\textwidth,height=0.4\textheight,keepaspectratio]{img/17-funcionarios.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:funcionarios}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Mostrar inativos & Filtro da lista & N/A & Não & Caixa de seleção & Filtro. \\ \hline
+    \caption{Campos -- Gerenciar Funcionários - Equipe.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         + Novo funcionário & Abre o cadastro de funcionário. & Somente o gerente. \\ \hline
+         Abrir & Abre o funcionário para edição, acesso e permissões, com os mesmos campos do cadastro. & Somente o gerente. \\ \hline
+    \caption{Comandos -- Gerenciar Funcionários - Equipe.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-07 - Gerenciar Funcionários - Cadastro de funcionário e permissões}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Cadastro de funcionário com acesso e permissões.}
+    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{img/18-novo-funcionario.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:novofuncionario}
+\end{figure}
+
+A edição do funcionário (botão “Abrir” da equipe) utiliza os mesmos campos e comandos desta tela; por isso não é apresentada em protótipo separado.
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Nome completo & Nome & 100 & Sim & Texto & Máx. 100 caracteres. \\ \hline
+         Função & Função na fazenda & 60 & Sim & Texto & Máx. 60 caracteres. \\ \hline
+         Tipo de vínculo & Vínculo & N/A & Sim & Proprietário, CLT, Diarista, Temporário, Terceirizado, Familiar, Outro & Lista fechada. \\ \hline
+         Data de início & Início & N/A & Sim & dd/mm/aaaa & Data válida. \\ \hline
+         Telefone & Contato & 20 & Não & Telefone & 8 a 20 caracteres. \\ \hline
+         CPF & Documento & 14 & Não & 000.000.000-00 & Válido e único na propriedade (MSGE-76). \\ \hline
+         Observações & Anotações & 500 & Não & Texto & Máx. 500 caracteres. \\ \hline
+         Acesso ao sistema & Se o funcionário terá conta & N/A & Sim & Não / Sim & Com acesso, é gerado um convite. \\ \hline
+         E-mail do funcionário & E-mail do convite & 254 & Sim, com acesso & E-mail & Único (MSGE-77). \\ \hline
+         Permissões & Permissões por módulo & N/A & Não & Caixas de seleção & Somente permissões delegáveis (MSGE-84). \\ \hline
+    \caption{Campos -- Gerenciar Funcionários - Cadastro de funcionário e permissões.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Cadastrar funcionário & Grava o cadastro; com acesso, gera o convite (MSGS-09). & Somente o gerente. \\ \hline
+         Salvar permissões & Atualiza as permissões (MSGS-19). & Somente o gerente. \\ \hline
+         Conceder / Revogar acesso & Altera o acesso ao sistema (MSGC-14, MSGC-15). & Somente o gerente. \\ \hline
+         Reenviar convite & Gera um novo código (MSGS-18). & Conta ainda não criada. \\ \hline
+         Inativar / Reativar & Altera a situação do cadastro (MSGC-13). & Não inativar o próprio cadastro (MSGE-79). \\ \hline
+         Voltar & Volta para a equipe. & Nenhuma. \\ \hline
+    \caption{Comandos -- Gerenciar Funcionários - Cadastro de funcionário e permissões.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-08 - Gerenciar Atividades}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Distribuição de atividades.}
+    \includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{img/20-atividades.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:atividades}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Atividades concluídas.}
+    \includegraphics[width=0.95\textwidth,height=0.45\textheight,keepaspectratio]{img/20b-atividades-concluidas.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:concluidas}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Modo & Distribuir ou lançar realizada & N/A & Sim & Opção & --- \\ \hline
+         Descrição & Atividade & 300 & Sim & Texto & Máx. 300 caracteres. \\ \hline
+         Responsável & Quem fará a atividade & N/A & Sim & Seleção & Funcionário ativo (MSGE-90). \\ \hline
+         Prazo & Prazo & N/A & Não & dd/mm/aaaa & Não passado. \\ \hline
+         Executada por & Quem executou & N/A & Sim (realizada) & Seleção & Funcionário ativo. \\ \hline
+         Data de execução & Execução & N/A & Sim (realizada) & dd/mm/aaaa & Não futura. \\ \hline
+         Observação & Anotação da execução & 500 & Não & Texto & Máx. 500 caracteres. \\ \hline
+    \caption{Campos -- Gerenciar Atividades.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Distribuir & Cria a atividade pendente (MSGS-14). & Responsável ativo. \\ \hline
+         Registrar atividade realizada & Lança uma atividade já executada (MSGS-14). & Executor identificado. \\ \hline
+         Abas Pendentes / Concluídas / Canceladas & Filtram a lista. & Nenhuma. \\ \hline
+         Concluir & Registra a conclusão (MSGC-11). & Responsável ou quem distribui (MSGE-91). \\ \hline
+         Cancelar & Cancela a atividade (MSGC-12). & Somente pendentes. \\ \hline
+    \caption{Comandos -- Gerenciar Atividades.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-09 - Consultar Histórico}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Histórico da propriedade.}
+    \includegraphics[width=0.95\textwidth,height=0.5\textheight,keepaspectratio]{img/21-historico.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:historico}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Filtrar & Bovino, descrição ou responsável & N/A & Não & Texto & Consulta. \\ \hline
+         Tipo de evento & Categoria do evento & N/A & Não & Seleção & Consulta. \\ \hline
+    \caption{Campos -- Consultar Histórico.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Filtros & Atualizam a consulta. & Somente consulta. \\ \hline
+         Identificação do bovino & Abre a ficha do bovino. & Nenhuma. \\ \hline
+    \caption{Comandos -- Consultar Histórico.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-12 - Gerenciar Notificações}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Central de notificações.}
+    \includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{img/22-notificacoes.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:notificacoes}
+\end{figure}
+
+O conteúdo das notificações está padronizado como mensagens de informação (MSGI) na Seção \ref{sec:mensagens}.
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Prioridade & Nível do alerta & N/A & Não & Todas, Alta, Média, Informativa & Filtro. \\ \hline
+         Leitura & Estado de leitura & N/A & Não & Lidas e não lidas, Não lidas, Lidas & Filtro. \\ \hline
+         Situação & Estado da pendência & N/A & Não & Abertas, Resolvidas, Todas & Filtro. \\ \hline
+    \caption{Campos -- Gerenciar Notificações.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Marcar todas como lidas & Marca as notificações visíveis. & Respeita o filtro de prioridade. \\ \hline
+         Abrir & Abre a tela relacionada e marca como lida. & Nenhuma. \\ \hline
+         Marcar como lida & Marca uma notificação. & Nenhuma. \\ \hline
+    \caption{Comandos -- Gerenciar Notificações.}
+\end{longtable}
+
+\clearpage
+\subsection{Protótipo RF-10 - Gerenciar Autenticação - Configurações}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Configurações da conta e da propriedade.}
+    \includegraphics[width=0.95\textwidth,height=0.55\textheight,keepaspectratio]{img/23-configuracoes.png}\\
+    {\footnotesize Fonte: \textit{Captura da aplicação pelos autores (2026).}}
+    \label{fig:configuracoes}
+\end{figure}
+
+\subsubsection{Descrição dos Campos}
+
+\begin{longtable}{|R{2.3cm}|R{2.5cm}|R{1.65cm}|R{2.2cm}|R{2.2cm}|R{2.2cm}|} \hline
+         \cellcolor{gray!72}\small\textbf{Nome} & \cellcolor{gray!72}\small\textbf{Descrição / Referência}  &  \cellcolor{gray!72}\small\textbf{Tamanho}  &  \cellcolor{gray!72}\small\textbf{Obrigatório} &  \cellcolor{gray!72}\small\textbf{Valores / Formatos}  & \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Senha atual & Senha em uso & 128 & Sim & Senha & Deve conferir (MSGE-20). \\ \hline
+         Nova senha & Nova senha & 128 & Sim & Senha & 8 a 128 caracteres. \\ \hline
+         Confirme a nova senha & Confirmação & 128 & Sim & Senha & Igual à nova senha (MSGE-02). \\ \hline
+         Nome da fazenda & Nome da propriedade & 100 & Sim & Texto & Somente o gerente. \\ \hline
+    \caption{Campos -- Gerenciar Autenticação - Configurações.}
+\end{longtable}
+
+\subsubsection{Descrição dos Comandos}
+
+\begin{longtable}{|R{4cm}|R{6cm}|R{4.5cm}|}
+         \hline
+         \cellcolor{gray!72}\small\textbf{Nome} &  \cellcolor{gray!72}\textbf{Tipo}  &  \cellcolor{gray!72}\small\textbf{Restrições}  \\ \hline
+         Alterar senha & Troca a senha e encerra as outras sessões (MSGS-20). & Senha atual correta. \\ \hline
+         Salvar nome & Altera o nome da propriedade (MSGS-21). & Exclusivo do gerente. \\ \hline
+    \caption{Comandos -- Gerenciar Autenticação - Configurações.}
+\end{longtable}
+
+\clearpage
+\section{Mensagens do Sistema} \label{sec:mensagens}
+
+As mensagens seguem o padrão MSG, com o tipo indicado pela letra seguinte: \textbf{MSGS} para sucesso (exibidas em verde), \textbf{MSGC} para confirmação (diálogos próprios), \textbf{MSGE} para erro e validação (exibidas em vermelho) e \textbf{MSGI} para informação (notificações da central). Os valores entre os sinais de menor e maior são substituídos pelos dados da operação. Nas mensagens de erro geradas pelo servidor, o número inicial é o código HTTP da resposta.
+
+\subsection{Mensagens de Sucesso}
+
+\begin{longtable}{|l|p{7.6cm}|p{4.7cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Mensagem} & \cellcolor{gray!72}\textbf{Quando é exibida} \\ \hline
+\endhead
+         \textbf{MSGS-01} & Bovino cadastrado com sucesso. Ele está pendente de alocação. – Novo bovino / Salvar & Bovino criado (abre a ficha) \\ \hline
+         \textbf{MSGS-02} & Dados atualizados. – Ficha / Salvar alterações & Edição do bovino aceita \\ \hline
+         \textbf{MSGS-03} & Venda registrada. / Morte registrada. – Ficha / Confirmar venda / morte & Baixa registrada \\ \hline
+         \textbf{MSGS-04} & Cadastro inativado. / Cadastro reativado. – Ficha do bovino; Tipos de vacina; Medicamentos & Inativação / reativação aceita \\ \hline
+         \textbf{MSGS-05} & Retificação registrada. – Ficha / Retificar & Retificação do gerente gravada \\ \hline
+         \textbf{MSGS-06} & Pasto cadastrado. / Pasto atualizado. / Pasto inativado. – Pastos & Operação aceita 68 Capítulo 5. Projeto \\ \hline
+         \textbf{MSGS-07} & Pasto \textless{}nome\textgreater{} reativado. – Pastos / Reativar & Reativação aceita \\ \hline
+         \textbf{MSGS-08} & \textless{}nome\textgreater{} reativado. – Tipos de vacina / Medicamentos / Reativar & Reativação aceita \\ \hline
+         \textbf{MSGS-09} & Cadastro realizado. / Cadastro atualizado. – Tipos de vacina, Medicamentos, Funcionário (editar) & Operação aceita \\ \hline
+         \textbf{MSGS-10} & \textless{}N\textgreater{} bovino(s) movimentado(s) para \textless{}pasto\textgreater{}. – Movimentação de pastos & Movimentação atômica concluída \\ \hline
+         \textbf{MSGS-11} & \textless{}N\textgreater{} aplicação(ões) registrada(s). / \textless{}N\textgreater{} agendamento(s) criado(s). – Vacinações / Vacinar / agendar & Lançamento coletivo aceito \\ \hline
+         \textbf{MSGS-12} & Aplicação registrada. / Agendamento cancelado. / Aplicação anulada. – Vacinações (diálogos) & Operação aceita \\ \hline
+         \textbf{MSGS-13} & Manejo registrado. / Manejo anulado. – Manejo; ficha & Operação aceita \\ \hline
+         \textbf{MSGS-14} & Atividade distribuída. / Atividade registrada como realizada. – Atividades & Criação aceita \\ \hline
+         \textbf{MSGS-15} & Atividade concluída. / Atividade cancelada. – Atividades (diálogos) & Operação aceita \\ \hline
+         \textbf{MSGS-16} & Funcionário inativado. / Funcionário reativado. – Funcionário & Operação aceita \\ \hline
+         \textbf{MSGS-17} & Acesso concedido. / Acesso revogado. – Funcionário & Operação aceita \\ \hline
+         \textbf{MSGS-18} & Novo convite gerado. – Funcionário / Reenviar convite & Novo código gerado (o anterior é cancelado) \\ \hline
+         \textbf{MSGS-19} & Permissões salvas. O efeito é imediato. – Funcionário / Salvar permissões & Alterações gravadas \\ \hline
+         \textbf{MSGS-20} & Senha alterada. As outras sessões abertas foram encerradas. – Configurações / Alterar senha & Senha trocada \\ \hline
+         \textbf{MSGS-21} & Dados da propriedade atualizados. – Configurações / Salvar nome & Nome da fazenda alterado \\ \hline
+         \textbf{MSGS-22} & SMTP não configurado: entregue o código ao funcionário para que ele crie a senha na tela ``Entrar com convite''. Código de convite: \textless{}código\textgreater{}. Link de aceite: \textless{}link\textgreater{}. Válido até \textless{}data e hora\textgreater{}. & Cadastro ou concessão de acesso sem SMTP configurado; a tela ``Funcionário cadastrado'' exibe o código \\ \hline
+         \textbf{MSGS-23} & Convite enviado para \textless{}e-mail\textgreater{}. & Cadastro ou concessão de acesso com SMTP configurado \\ \hline
+    \caption{Mensagens de Sucesso.}
+    \label{tab:msgs}
+\end{longtable}
+
+\subsection{Mensagens de Confirmação}
+
+\begin{longtable}{|l|p{7.6cm}|p{4.7cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Mensagem} & \cellcolor{gray!72}\textbf{Quando é exibida} \\ \hline
+\endhead
+         \textbf{MSGC-01} & Registrar venda / Registrar morte – ``O bovino \textless{}id\textgreater{} sairá do pasto e do rebanho ativo. A operação fica registrada no histórico e só pode ser desfeita por retificação autorizada pelo gerente.''+ Data + Motivo & Confirmar venda / Confirmar morte \\ \hline
+         \textbf{MSGC-02} & Inativar cadastro – Motivo & Inativar 69 Capítulo 5. Projeto \\ \hline
+         \textbf{MSGC-03} & Retificação autorizada – ``Correção excepcional, registrada em auditoria com valor anterior, valor novo e motivo.''+ Campo, Valor novo, Motivo (maior ou igual a 10) & Retificar \\ \hline
+         \textbf{MSGC-04} & Inativar pasto \textless{}nome\textgreater{} – Motivo & Inativar \\ \hline
+         \textbf{MSGC-05} & Inativar \textless{}nome\textgreater{} (vacina/medicamento) – Motivo & Inativar \\ \hline
+         \textbf{MSGC-06} & Estornar movimentação – Motivo & Estornar \\ \hline
+         \textbf{MSGC-07} & Aplicar \textless{}vacina\textgreater{} em \textless{}bovino\textgreater{} – Data de aplicação, dose, lote & Registrar aplicação \\ \hline
+         \textbf{MSGC-08} & Cancelar agendamento – Motivo & Cancelar agendamento \\ \hline
+         \textbf{MSGC-09} & Anular aplicação – Motivo & Anular \\ \hline
+         \textbf{MSGC-10} & Anular manejo – Motivo & Anular \\ \hline
+         \textbf{MSGC-11} & Concluir atividade – descrição da atividade + Executada por, Data, Observação & Concluir \\ \hline
+         \textbf{MSGC-12} & Cancelar atividade – Motivo & Cancelar atividade \\ \hline
+         \textbf{MSGC-13} & Inativar \textless{}funcionário\textgreater{} – ``O acesso ao sistema também é encerrado. O histórico de atividades é preservado.''+ Motivo, Data de encerramento & Inativar \\ \hline
+         \textbf{MSGC-14} & Revogar acesso ao sistema – Motivo & Revogar acesso \\ \hline
+         \textbf{MSGC-15} & Conceder acesso ao sistema – ``Será enviado um convite para o funcionário criar a senha. Ajuste as permissões depois de conceder.''(ou ``A conta anterior será reativada com a mesma senha.'') + E-mail & Conceder acesso \\ \hline
+    \caption{Mensagens de Confirmação.}
+    \label{tab:msgc}
+\end{longtable}
+
+\subsection{Mensagens de Erro}
+
+\begin{longtable}{|l|p{7.6cm}|p{4.7cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Mensagem} & \cellcolor{gray!72}\textbf{Quando é exibida} \\ \hline
+\endhead
+         \textbf{MSGE-01} & A confirmação da senha não confere. & Cadastro/convite: senha diferente de confirmação \\ \hline
+         \textbf{MSGE-02} & A confirmação da nova senha não confere. & Configurações: nova senha diferente de confirmação \\ \hline
+         \textbf{MSGE-03} & A data de nascimento não pode ser futura. & Bovino: nascimento depois de hoje \\ \hline
+         \textbf{MSGE-04} & Selecione ao menos um bovino. & Movimentação ou vacinação coletiva sem seleção \\ \hline
+         \textbf{MSGE-05} & Nenhuma alteração para salvar. & Salvar permissões sem mudança \\ \hline
+         \textbf{MSGE-06} & Nenhum tipo de vacina ativo. Cadastre em Tipos de vacina antes de registrar vacinações. & Vacinações sem vacina ativa 70 Capítulo 5. Projeto \\ \hline
+         \textbf{MSGE-07} & Nenhum medicamento ativo cadastrado & Manejo de medicamento/vermífugo sem medicamentos \\ \hline
+         \textbf{MSGE-08} & Sua sessão foi encerrada. Entre novamente. & O servidor respondeu 401 (sessão revogada ou expirada) \\ \hline
+         \textbf{MSGE-09} & Acesso não autorizado & Rota aberta sem a permissão exigida \\ \hline
+         \textbf{MSGE-10} & Página não encontrada / Bovino não encontrado. / Funcionário não encontrado. & Endereço ou registro inexistente (ou de outra fazenda) \\ \hline
+         \textbf{MSGE-11} & \textless{}n\textgreater{} já está(ão) neste pasto (serão recusados) & Aviso antes de movimentar animais que já estão no destino \\ \hline
+         \textbf{MSGE-12} & Pesquise ou aplique um filtro para listar os bovinos. / Nenhum bovino encontrado com esses critérios. & Pesquisa sem filtro ou sem resultado \\ \hline
+         \textbf{MSGE-13} & 401 – E-mail ou senha inválidos & Login com e-mail inexistente ou senha errada (mesma mensagem nos dois casos) \\ \hline
+         \textbf{MSGE-14} & 401 – Sessão inválida ou expirada. Entre novamente. & Token ausente, expirado ou revogado \\ \hline
+         \textbf{MSGE-15} & 401 – Usuário inativo. Procure o gerente da fazenda. & Login de conta inativada \\ \hline
+         \textbf{MSGE-16} & 401 – Fazenda inativa. Procure o gerente da fazenda. & Login de funcionário com a fazenda inativa \\ \hline
+         \textbf{MSGE-17} & 429 – Muitas tentativas de login sem sucesso. Aguarde 15 minutos e tente novamente. & 5 falhas por e-mail ou 30 por IP em 15 min (com o cabeçalho Retry-After) \\ \hline
+         \textbf{MSGE-18} & 400 – Convite inválido ou expirado & Código errado, usado, cancelado ou com mais de 48 h \\ \hline
+         \textbf{MSGE-19} & 409 – E-mail já cadastrado & Cadastro ou convite com e-mail existente \\ \hline
+         \textbf{MSGE-20} & 400 – Senha atual incorreta & Alterar senha \\ \hline
+         \textbf{MSGE-21} & 400 – Senha: deve ter no mínimo 8 caracteres & Senha curta \\ \hline
+         \textbf{MSGE-22} & 403 – Você não tem permissão para realizar esta operação & Falta a permissão exigida pelo endpoint \\ \hline
+         \textbf{MSGE-23} & 409 – Fazenda inativa: reative a fazenda para registrar novas operações & Qualquer escrita com a fazenda inativa \\ \hline
+         \textbf{MSGE-24} & 405 – Exclusão definitiva não é permitida. Utilize a inativação, o cancelamento ou a anulação. & Qualquer DELETE \\ \hline
+         \textbf{MSGE-25} & 400 – Informe o campo ``\textless{}rótulo\textgreater{}'' & Campo obrigatório ausente na requisição \\ \hline
+         \textbf{MSGE-26} & 400 – Campo não permitido nesta operação: \textless{}campo\textgreater{} & Campo não declarado no corpo (ex.: pasto\_id no cadastro) \\ \hline
+         \textbf{MSGE-27} & 400 – \textless{}rótulo\textgreater{}: \textless{}problema\textgreater{} & Validação de formato (ex.: ``Data de nascimento: não pode ser futura'', ``CPF: inválido'', ``E-mail: formato inválido'') \\ \hline
+         \textbf{MSGE-28} & 400 – Nenhum campo informado para alteração & PATCH vazio \\ \hline
+         \textbf{MSGE-29} & 404 – \textless{}Registro\textgreater{} não encontrado & Id inexistente ou de outra fazenda (o isolamento não revela a existência) 71 Capítulo 5. Projeto \\ \hline
+         \textbf{MSGE-30} & 409 – Registro duplicado: já existe um cadastro com estes dados & Unicidade violada no banco \\ \hline
+         \textbf{MSGE-31} & 413 – Requisição muito grande (máximo de 64 KB) & Corpo acima do limite \\ \hline
+         \textbf{MSGE-32} & 415 – Envie os dados em JSON (Content-Type: application/json) & Corpo em outro formato \\ \hline
+         \textbf{MSGE-33} & 503 – Banco de dados ocupado; tente novamente em instantes & Bloqueio do SQLite por mais de 10 s \\ \hline
+         \textbf{MSGE-34} & 500 – Erro interno do servidor & Falha inesperada (o detalhe vai só para o log) \\ \hline
+         \textbf{MSGE-35} & Identificação já cadastrada nesta propriedade & Identificação repetida \\ \hline
+         \textbf{MSGE-36} & Regra de negócio: o bovino não pode ser vinculado a um pasto no cadastro inicial. Ele fica pendente de alocação; use o módulo Movimentação de Pastos. & Tentativa de cadastrar com pasto (API V3 / trigger) \\ \hline
+         \textbf{MSGE-37} & O pasto do bovino só pode ser alterado pelo módulo de Movimentação de Pastos & Tentativa de mudar o pasto por edição \\ \hline
+         \textbf{MSGE-38} & Cadastro inativo: reative o bovino antes de editar & Edição de bovino inativo \\ \hline
+         \textbf{MSGE-39} & Cadastro inativo: reative o bovino antes de registrar a baixa & Venda/morte de bovino inativo \\ \hline
+         \textbf{MSGE-40} & O bovino já possui baixa registrada; para corrigi-la use a retificação autorizada & Segunda baixa \\ \hline
+         \textbf{MSGE-41} & A data da baixa não pode ser anterior ao nascimento & Data inválida \\ \hline
+         \textbf{MSGE-42} & O bovino já está inativo / O bovino já está ativo & Inativar/reativar repetido \\ \hline
+         \textbf{MSGE-43} & O valor novo é igual ao atual & Retificação sem mudança \\ \hline
+         \textbf{MSGE-44} & Venda ou morte só pode ser desfeita por retificação autorizada pelo gerente & (trigger) mudança direta da condição \\ \hline
+         \textbf{MSGE-45} & Já existe um pasto ativo com este nome & Nome repetido \\ \hline
+         \textbf{MSGE-46} & A capacidade não pode ser menor que a ocupação atual (\textless{}n\textgreater{} animais) & Reduzir a capacidade abaixo da ocupação \\ \hline
+         \textbf{MSGE-47} & O pasto possui \textless{}n\textgreater{} animal(is) alocado(s); transfira-os antes de inativar & Inativar pasto ocupado \\ \hline
+         \textbf{MSGE-48} & Capacidade insuficiente no pasto \textless{}nome\textgreater{}: \textless{}v\textgreater{} vaga(s) para \textless{}n\textgreater{} animal(is). Nenhum animal foi movimentado. & Movimentação acima das vagas \\ \hline
+         \textbf{MSGE-49} & Bovino \textless{}id\textgreater{} já está no pasto \textless{}nome\textgreater{} & Destino igual ao pasto atual \\ \hline
+         \textbf{MSGE-50} & O pasto \textless{}nome\textgreater{} está inativo e não pode receber animais & Destino inativo \\ \hline
+         \textbf{MSGE-51} & Bovino \textless{}id\textgreater{}: somente animais ativos e vivos podem ser movimentados & Animal inativo, vendido ou morto \\ \hline
+         \textbf{MSGE-52} & Bovino \textless{}id\textgreater{}: data da movimentação anterior ao nascimento & Data inválida \\ \hline
+         \textbf{MSGE-53} & Somente a última movimentação do animal pode ser estornada & Estorno fora de ordem \\ \hline
+         \textbf{MSGE-54} & Esta movimentação já foi estornada & Estorno repetido 72 Capítulo 5. Projeto \\ \hline
+         \textbf{MSGE-55} & Estornos e posições migradas da V3 não podem ser estornados & Estorno de estorno/migração \\ \hline
+         \textbf{MSGE-56} & Já existe uma vacina ativa com este nome / Já existe um medicamento ativo com este nome & Nome repetido entre os cadastros ativos (cadastro ou edição) \\ \hline
+         \textbf{MSGE-57} & Já existe uma vacina ativa com este nome; renomeie antes de reativar (idem medicamento) & Reativar um cadastro cujo nome já está em uso por outro ativo \\ \hline
+         \textbf{MSGE-58} & A idade mínima não pode ser maior que a idade máxima & Cadastro do tipo de vacina \\ \hline
+         \textbf{MSGE-59} & Vacina de dose única não possui periodicidade de reforço & Dose única + reforço \\ \hline
+         \textbf{MSGE-60} & A vacina \textless{}nome\textgreater{} está inativa & Aplicar/agendar vacina inativa \\ \hline
+         \textbf{MSGE-61} & \textless{}vacina\textgreater{} é indicada somente para \textless{}sexo\textgreater{}; o bovino \textless{}id\textgreater{} é \textless{}sexo\textgreater{} & Sexo incompatível \\ \hline
+         \textbf{MSGE-62} & \textless{}vacina\textgreater{} exige idade mínima de \textless{}n\textgreater{} meses; o bovino \textless{}id\textgreater{} terá \textless{}m\textgreater{} meses em \textless{}data\textgreater{} & Animal jovem demais \\ \hline
+         \textbf{MSGE-63} & \textless{}vacina\textgreater{} é indicada até \textless{}n\textgreater{} meses de idade; o bovino \textless{}id\textgreater{} terá \textless{}m\textgreater{} meses em \textless{}data\textgreater{} & Animal velho demais \\ \hline
+         \textbf{MSGE-64} & \textless{}vacina\textgreater{} é dose única e já foi aplicada no bovino \textless{}id\textgreater{} em \textless{}data\textgreater{} & Segunda dose de dose única \\ \hline
+         \textbf{MSGE-65} & Intervalo mínimo entre doses de \textless{}vacina\textgreater{} é de \textless{}n\textgreater{} dias: o bovino \textless{}id\textgreater{} recebeu dose em \textless{}data\textgreater{} (próxima permitida a partir de \textless{}data\textgreater{}) & Dose cedo demais \\ \hline
+         \textbf{MSGE-66} & Aplicação de \textless{}vacina\textgreater{} já registrada para o bovino \textless{}id\textgreater{} em \textless{}data\textgreater{} & Aplicação duplicada \\ \hline
+         \textbf{MSGE-67} & Bovino \textless{}id\textgreater{} já possui agendamento pendente de \textless{}vacina\textgreater{} & Segundo agendamento \\ \hline
+         \textbf{MSGE-68} & Bovino \textless{}id\textgreater{}: somente animais ativos e vivos podem ser vacinados & Animal inativo, vendido ou morto \\ \hline
+         \textbf{MSGE-69} & Somente agendamentos pendentes podem receber aplicação / ser cancelados; aplicações devem ser anuladas & Estado incompatível \\ \hline
+         \textbf{MSGE-70} & Somente aplicações registradas podem ser anuladas & Anular algo não aplicado \\ \hline
+         \textbf{MSGE-71} & O medicamento \textless{}nome\textgreater{} está inativo & Manejo com medicamento inativo \\ \hline
+         \textbf{MSGE-72} & Informe a unidade da dose & Dose sem unidade \\ \hline
+         \textbf{MSGE-73} & A data do manejo não pode ser anterior ao nascimento / é posterior à baixa (venda ou morte) do animal & Data inválida \\ \hline
+         \textbf{MSGE-74} & Bovino \textless{}id\textgreater{}: cadastro inativo não recebe manejo & Bovino inativo \\ \hline
+         \textbf{MSGE-75} & O manejo já foi anulado & Anulação repetida \\ \hline
+         \textbf{MSGE-76} & CPF já cadastrado nesta propriedade & CPF repetido \\ \hline
+         \textbf{MSGE-77} & Funcionário com acesso ao sistema precisa de e-mail / Informe o e-mail para conceder acesso ao sistema & Acesso sem e-mail 73 Capítulo 5. Projeto \\ \hline
+         \textbf{MSGE-78} & O funcionário já possui acesso ao sistema / não possui acesso ao sistema & Conceder/revogar repetido \\ \hline
+         \textbf{MSGE-79} & Não é possível revogar o próprio acesso / inativar o próprio cadastro / inativar o próprio usuário & Ação sobre a própria conta \\ \hline
+         \textbf{MSGE-80} & Funcionário inativo: reative o cadastro antes de conceder acesso & Funcionário inativo \\ \hline
+         \textbf{MSGE-81} & Conceda o acesso ao sistema antes de enviar o convite & Convite sem acesso \\ \hline
+         \textbf{MSGE-82} & O funcionário já criou a conta de acesso & Reenviar convite após o aceite \\ \hline
+         \textbf{MSGE-83} & O convite já foi utilizado ou cancelado & Cancelar convite usado \\ \hline
+         \textbf{MSGE-84} & A permissão \textless{}código\textgreater{} é exclusiva do gerente & Delegar equipe.gerenciar, fazenda.gerenciar, auditoria.consultar ou bovinos.retificar \\ \hline
+         \textbf{MSGE-85} & Permissão desconhecida: \textless{}código\textgreater{} & Código inexistente \\ \hline
+         \textbf{MSGE-86} & Permissões só se aplicam a funcionários com acesso ao sistema & Permissão para quem não tem conta \\ \hline
+         \textbf{MSGE-87} & O gerente possui todas as permissões; permissões específicas valem só para funcionários & Permissões para o gerente \\ \hline
+         \textbf{MSGE-88} & A fazenda precisa de ao menos um gerente ativo & (trigger) inativar o último gerente \\ \hline
+         \textbf{MSGE-89} & A data de encerramento não pode ser anterior à data de início & Datas do funcionário \\ \hline
+         \textbf{MSGE-90} & \textless{}Responsável / Funcionário executor\textgreater{} inexistente ou inativo & Atividade com funcionário inválido \\ \hline
+         \textbf{MSGE-91} & Somente o responsável ou quem distribui atividades pode concluí-la & Concluir atividade de outra pessoa \\ \hline
+         \textbf{MSGE-92} & Somente quem distribui atividades pode indicar outro executor & Executor diferente sem atividades.cadastrar \\ \hline
+         \textbf{MSGE-93} & A atividade já foi concluída ou cancelada & Ação sobre atividade encerrada \\ \hline
+         \textbf{MSGE-94} & Bovino \textless{}id\textgreater{}: atividades só para animais ativos e vivos / O pasto \textless{}nome\textgreater{} está inativo & Vínculo inválido \\ \hline
+         \textbf{MSGE-95} & Não foi possível enviar o e-mail do convite. Verifique a configuração de SMTP. (HTTP 502) & SMTP configurado, mas o envio falhou; o convite gerado é cancelado e pode ser reenviado depois \\ \hline
+         \textbf{MSGE-96} & Preencha este campo. & O ator clica em Salvar (ou no botão de confirmação) sem preencher um campo obrigatório; a mensagem aparece junto ao campo e o formulário não é enviado \\ \hline
+         \textbf{MSGE-97} & Selecione um item da lista. & O ator clica em Salvar sem escolher uma opção obrigatória (por exemplo, Sexo, Vacina ou Pasto de destino) \\ \hline
+         \textbf{MSGE-98} & O valor deve ser \textless{}data de hoje\textgreater{} ou anterior. & O ator informa data futura em campo que não a aceita (por exemplo, data de nascimento); a mensagem aparece junto ao campo e o formulário não é enviado \\ \hline
+         \textbf{MSGE-99} & \textless{}N\textgreater{} bovino(s) entrando · \textless{}V\textgreater{} vaga(s) disponível(is) — capacidade insuficiente. & A quantidade de bovinos selecionados é maior que as vagas do pasto de destino; o botão Movimentar fica desabilitado \\ \hline
+    \caption{Mensagens de Erro.}
+    \label{tab:msge}
+\end{longtable}
+
+\subsection{Mensagens de Informação}
+
+As notificações exibidas na central de notificações e no sino da barra superior são mensagens de informação. Cada mensagem é apresentada somente aos usuários que possuem a permissão do módulo correspondente.
+
+\begin{longtable}{|l|p{6.8cm}|l|p{3.6cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Mensagem (título -- texto)} & \cellcolor{gray!72}\textbf{Prioridade} & \cellcolor{gray!72}\textbf{Quando é exibida} \\ \hline
+\endhead
+         \textbf{MSGI-01} & \textbf{Vacinação atrasada: \textless{}vacina\textgreater{}} -- \textless{}N\textgreater{} bovino(s) com aplicação prevista para \textless{}data\textgreater{} ainda não vacinado(s). & Alta & Agendamento pendente com data prevista vencida. \\ \hline
+         \textbf{MSGI-02} & \textbf{Vacinação prevista: \textless{}vacina\textgreater{}} -- \textless{}N\textgreater{} bovino(s) com aplicação prevista para \textless{}data\textgreater{}. & Média & Agendamento pendente para os próximos 7 dias. \\ \hline
+         \textbf{MSGI-03} & \textbf{Reforço vencido: \textless{}vacina\textgreater{}} -- \textless{}N\textgreater{} bovino(s) com reforço vencido (periodicidade da vacina). & Alta & Reforço da vacina vencido. \\ \hline
+         \textbf{MSGI-04} & \textbf{Reforço próximo: \textless{}vacina\textgreater{}} -- \textless{}N\textgreater{} bovino(s) com reforço previsto para os próximos 7 dias. & Média & Reforço da vacina nos próximos 7 dias. \\ \hline
+         \textbf{MSGI-05} & \textbf{Bovinos pendentes de alocação} -- \textless{}N\textgreater{} bovino(s) aguarda(m) a primeira alocação em pasto. & Média & Existem bovinos ativos e vivos sem pasto. \\ \hline
+         \textbf{MSGI-06} & \textbf{Pasto lotado: \textless{}pasto\textgreater{}} -- Ocupação de \textless{}n\textgreater{} de \textless{}capacidade\textgreater{} animais; não há vagas. & Alta & Ocupação do pasto igual à capacidade. \\ \hline
+         \textbf{MSGI-07} & \textbf{Pasto quase lotado: \textless{}pasto\textgreater{}} -- Ocupação de \textless{}n\textgreater{} de \textless{}capacidade\textgreater{} animais (\textless{}p\textgreater{}\%). & Média & Ocupação entre 90\% e menos de 100\%. \\ \hline
+         \textbf{MSGI-08} & \textbf{Atividade atrasada} -- “\textless{}descrição\textgreater{}” venceu em \textless{}data\textgreater{}. Responsável: \textless{}nome\textgreater{}. & Alta & Atividade pendente com prazo vencido. \\ \hline
+         \textbf{MSGI-09} & \textbf{Atividade com prazo próximo} -- “\textless{}descrição\textgreater{}” vence em \textless{}data\textgreater{}. Responsável: \textless{}nome\textgreater{}. & Média & Atividade pendente com prazo em até 3 dias. \\ \hline
+         \textbf{MSGI-10} & \textbf{Nova atividade atribuída} -- \textless{}gerente\textgreater{} atribuiu a você: “\textless{}descrição\textgreater{}”. Prazo: \textless{}data\textgreater{}. & Média & Atividade distribuída a um funcionário com acesso. \\ \hline
+         \textbf{MSGI-11} & \textbf{Morte registrada: \textless{}bovino\textgreater{}} -- Morte em \textless{}data\textgreater{} registrada por \textless{}usuário\textgreater{}. Motivo: \textless{}motivo\textgreater{} & Alta & Registro de morte de bovino. \\ \hline
+         \textbf{MSGI-12} & \textbf{Venda registrada: \textless{}bovino\textgreater{}} -- Venda em \textless{}data\textgreater{} registrada por \textless{}usuário\textgreater{}. Motivo: \textless{}motivo\textgreater{} & Informativa & Registro de venda de bovino. \\ \hline
+         \textbf{MSGI-13} & \textbf{Convite pendente} -- \textless{}nome\textgreater{} (\textless{}e-mail\textgreater{}) ainda não aceitou o convite de acesso. & Informativa & Convite gerado e ainda não utilizado. \\ \hline
+         \textbf{MSGI-14} & \textbf{Convite expirado} -- O convite de acesso de \textless{}nome\textgreater{} (\textless{}e-mail\textgreater{}) expirou sem ser aceito. Reenvie ou cancele. & Média & Convite com mais de 48 horas sem uso. \\ \hline
+         \textbf{MSGI-15} & \textbf{Suas permissões foram alteradas} -- \textless{}gerente\textgreater{} alterou suas permissões de acesso: \textless{}resumo\textgreater{} & Média & Gerente alterou as permissões do funcionário. \\ \hline
+         \textbf{MSGI-16} & \textbf{Movimentação concluída} -- \textless{}bovino(s)\textgreater{} movimentado(s) para \textless{}pasto\textgreater{} por \textless{}usuário\textgreater{}. Motivo: \textless{}motivo\textgreater{} & Informativa & Movimentação registrada. \\ \hline
+    \caption{Mensagens de Informação.}
+    \label{tab:msgi}
+\end{longtable}

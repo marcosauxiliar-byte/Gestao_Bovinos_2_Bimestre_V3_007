@@ -1,0 +1,81 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend: iniciar API V4",
+      "type": "shell",
+      "command": "python",
+      "args": ["backend/v4/servidor.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "gestao-bovinos",
+        "pattern": { "regexp": "^__nunca__$" },
+        "background": {
+          "activesBegin": ".",
+          "beginsPattern": "Gestão de Bovinos|Gest",
+          "endsPattern": "em http://"
+        }
+      },
+      "presentation": { "panel": "dedicated", "reveal": "always" }
+    },
+    {
+      "label": "Sistema: abrir no navegador (backend + build)",
+      "dependsOn": ["Backend: iniciar API V4"],
+      "type": "shell",
+      "command": "start",
+      "args": ["http://127.0.0.1:8000"],
+      "osx": { "command": "open" },
+      "linux": { "command": "xdg-open" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: instalar dependências",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: modo desenvolvimento (Vite)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__nunca__$" },
+        "background": { "activesBegin": ".", "beginsPattern": "VITE", "endsPattern": "Local:" }
+      },
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "Frontend: compilar (build)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": ["$tsc"],
+      "group": "build"
+    },
+    {
+      "label": "Testes: backend (108 testes)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "unittest", "discover", "-s", "testes"],
+      "options": { "cwd": "${workspaceFolder}/backend/v4" },
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Dados: popular demonstração",
+      "type": "shell",
+      "command": "python",
+      "args": ["scripts/popular_dados_demo.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

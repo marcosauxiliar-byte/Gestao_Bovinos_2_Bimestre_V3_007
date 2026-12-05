@@ -1,0 +1,93 @@
+digraph A {
+graph [rankdir=TB, nodesep=0.15, ranksep=0.25, forcelabels=true, fontname="Helvetica", pad=0.25, newrank=true];
+node [fontname="Helvetica", fontsize=17, shape=box, style="rounded,filled"];
+edge [color="#333333", fontname="Helvetica", fontsize=15, arrowsize=0.7];
+ini [shape=circle, style=filled, fillcolor=black, label="", width=0.25];
+fim [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.18];
+n1 [label="Seleciona a opção\n“Vacinações” no menu", fillcolor="#e3ecf8", color="#2b4a7a"];
+ini -> n1;
+n2 [label="Mostra a aba\n“Vacinar / agendar”\ncom os campos em\nbranco", fillcolor="#e6f2e6", color="#2f5d3a"];
+n1 -> n2;
+op [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.35, height=0.35];
+n2 -> op [label="Qual opção o\nator escolheu?", fontcolor="#5a4800"];
+merge [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.4, height=0.4];
+n3 [label="Escolhe “Aplicação\ndireta”, pesquisa e\nmarca os bovinos", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n3 [label="Aplicar" fontcolor="#8a6d00"];
+n4 [label="Escolhe a vacina,\ninforma data, dose e\nlote e clica em\n“Registrar aplicação\n(N)”", fillcolor="#e3ecf8", color="#2b4a7a"];
+n3 -> n4;
+d0_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n4 -> d0_0 [label="Bovinos, vacina e\ndata informados?", fontcolor="#5a4800"];
+e0_0 [label="MSGE-04 /\nMSGE-96 /\nMSGE-97", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_0 -> e0_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_0; e0_0;}
+e0_0 -> n4 [color="#2b4a7a", style=dashed, constraint=false];
+d0_1 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d0_0 -> d0_1 [label="sim → Vacina ativa e\nanimais ativos e\nvivos?", fontcolor="#5a4800"];
+e0_1 [label="MSGE-60 /\nMSGE-68", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_1 -> e0_1 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_1; e0_1;}
+e0_1 -> n4 [color="#2b4a7a", style=dashed, constraint=false];
+d0_2 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d0_1 -> d0_2 [label="sim → Sexo e idade\nindicados?", fontcolor="#5a4800"];
+e0_2 [label="MSGE-61 /\nMSGE-62 /\nMSGE-63", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_2 -> e0_2 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_2; e0_2;}
+e0_2 -> n4 [color="#2b4a7a", style=dashed, constraint=false];
+d0_3 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d0_2 -> d0_3 [label="sim → Dose única,\nintervalo e data\nsem duplicidade?", fontcolor="#5a4800"];
+e0_3 [label="MSGE-64 /\nMSGE-65 /\nMSGE-66", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_3 -> e0_3 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_3; e0_3;}
+e0_3 -> n4 [color="#2b4a7a", style=dashed, constraint=false];
+n5 [label="Grava as aplicações,\nbaixa agendamentos e\nmostra MSGS-11", fillcolor="#e6f2e6", color="#2f5d3a"];
+d0_3 -> n5 [label=" sim"];
+n5 -> merge;
+n6 [label="Escolhe “Agendar”,\nmarca os bovinos, a\nvacina e a data\nprevista e clica em\n“Agendar (N)”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n6 [label="Agendar" fontcolor="#8a6d00"];
+d1_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n6 -> d1_0 [label="Data prevista não\npassada e regras\nda vacina\natendidas?", fontcolor="#5a4800"];
+e1_0 [label="MSGE-96 /\nMSGE-61 a\nMSGE-65", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d1_0 -> e1_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d1_0; e1_0;}
+e1_0 -> n6 [color="#2b4a7a", style=dashed, constraint=false];
+d1_1 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d1_0 -> d1_1 [label="sim → Sem agendamento\npendente igual?", fontcolor="#5a4800"];
+e1_1 [label="MSGE-67", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d1_1 -> e1_1 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d1_1; e1_1;}
+e1_1 -> n6 [color="#2b4a7a", style=dashed, constraint=false];
+n7 [label="Grava os\nagendamentos e\nmostra MSGS-11", fillcolor="#e6f2e6", color="#2f5d3a"];
+d1_1 -> n7 [label=" sim"];
+n7 -> merge;
+n8 [label="Na aba “Pendentes”,\nclica em “Aplicar”\nou “Cancelar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n8 [label="Aplicar ou\ncancelar\nagendamento" fontcolor="#8a6d00"];
+n9 [label="Mostra a confirmação\nMSGC-07 ou MSGC-08", fillcolor="#e6f2e6", color="#2f5d3a"];
+n8 -> n9;
+n10 [label="Informa os dados (ou\no motivo) e confirma", fillcolor="#e3ecf8", color="#2b4a7a"];
+n9 -> n10;
+d2_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n10 -> d2_0 [label="Dados obrigatórios\ninformados?", fontcolor="#5a4800"];
+e2_0 [label="MSGE-96", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d2_0 -> e2_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d2_0; e2_0;}
+e2_0 -> n10 [color="#2b4a7a", style=dashed, constraint=false];
+n11 [label="Registra a aplicação\nou o cancelamento e\nmostra MSGS-12", fillcolor="#e6f2e6", color="#2f5d3a"];
+d2_0 -> n11 [label=" sim"];
+n11 -> merge;
+n12 [label="Na aba “Vacinados”,\nclica em “Anular”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n12 [label="Anular\naplicação" fontcolor="#8a6d00"];
+n13 [label="Mostra a confirmação\nMSGC-09", fillcolor="#e6f2e6", color="#2f5d3a"];
+n12 -> n13;
+n14 [label="Informa o motivo e\nconfirma", fillcolor="#e3ecf8", color="#2b4a7a"];
+n13 -> n14;
+d3_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n14 -> d3_0 [label="Motivo informado?", fontcolor="#5a4800"];
+e3_0 [label="MSGE-96", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d3_0 -> e3_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d3_0; e3_0;}
+e3_0 -> n14 [color="#2b4a7a", style=dashed, constraint=false];
+n15 [label="Anula a aplicação e\nmostra MSGS-12", fillcolor="#e6f2e6", color="#2f5d3a"];
+d3_0 -> n15 [label=" sim"];
+n15 -> merge;
+merge -> fim;
+}

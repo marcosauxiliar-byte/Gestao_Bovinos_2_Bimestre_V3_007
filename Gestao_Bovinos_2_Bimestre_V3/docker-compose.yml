@@ -1,0 +1,24 @@
+# Execução local/servidor com Docker Compose:
+#   cp .env.example .env   (preencha PUBLIC_URL e, se houver, o SMTP)
+#   docker compose up -d --build
+# O banco SQLite fica no volume nomeado "gestao_dados" (sobrevive a recriações do contêiner).
+services:
+  gestao-bovinos:
+    build: .
+    image: gestao-bovinos:4
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Publicado só na máquina local: o proxy HTTPS da hospedagem encaminha para cá.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - gestao_dados:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  gestao_dados:

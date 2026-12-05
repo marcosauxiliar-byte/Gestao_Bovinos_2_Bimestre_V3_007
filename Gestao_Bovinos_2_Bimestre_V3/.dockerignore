@@ -1,0 +1,31 @@
+# Contexto de build do Docker: somente o necessário para a imagem V4.
+.git
+.gitignore
+**/node_modules
+**/dist
+**/__pycache__
+**/*.py[cod]
+*.tsbuildinfo
+
+# Dados e segredos nunca entram na imagem
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.db
+.env
+.env.*
+**/*.pem
+**/*.key
+backups/
+migracao_saida/
+**/*.relatorio_migracao.*
+**/*.log
+
+# Não usados em produção
+docs/
+backend/legado_v3/
+backend/v4/testes/
+frontend/e2e/
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore

@@ -1,0 +1,68 @@
+OK    Tela inicial abre no login (pt-BR, sem tela branca)
+OK    Cadastro do proprietário: senha de confirmação divergente é recusada no formulário
+OK    Cadastro do proprietário e entrada automática no painel
+OK    Painel com banco vazio mostra zeros reais (sem dados fictícios)
+OK    Menu do gerente mostra todos os módulos
+OK    Logout e login do gerente
+OK    Login com senha errada mostra mensagem de erro  [console: 401 POST http://127.0.0.1:8077/api/v4/auth/login]
+OK    Cadastro de pastos (Piquete 1 cap. 2; Piquete 2 cap. 10)
+OK    Validação: capacidade zero é bloqueada no formulário
+OK    Novo bovino: sem campo de pasto, nascimento limitado a hoje, peso decimal
+OK    Cadastro do bovino BR-001 → ativo, vivo e pendente de alocação
+OK    Cadastro do bovino BR-002 → ativo, vivo e pendente de alocação
+OK    Cadastro do bovino BR-003 → ativo, vivo e pendente de alocação
+OK    Identificação duplicada é recusada com mensagem  [console: 409 POST http://127.0.0.1:8077/api/v4/bovinos]
+OK    Pesquisa de bovinos paginada só após pesquisar
+OK    Primeira alocação individual a partir da ficha (Movimentação de pastos)
+OK    Movimentação coletiva: capacidade insuficiente bloqueia o envio
+OK    Movimentação coletiva atômica para Piquete 2
+OK    Transferência individual (BR-002: Piquete 2 → Piquete 1) e estorno
+OK    Tipo de vacina com reforço
+OK    Inativação e reativação de tipo de vacina (com motivo)
+OK    Vacinação individual (aplicação direta em BR-001)
+OK    Vacinação coletiva agendada (3 bovinos, Brucelose)
+OK    Pendentes x vacinados separados; aplicação de agendamento
+OK    Cadastro de medicamento
+OK    Manejo de vermifugação com medicamento em BR-002
+OK    Ficha de BR-002 com histórico individual completo
+OK    Edição do bovino (peso decimal) sem alterar pasto
+OK    Venda de BR-003 (sai do pasto; termo "Vendido")
+OK    Funcionário SEM acesso (sem e-mail, sem convite)
+OK    CPF inválido é recusado com mensagem  [console: 400 POST http://127.0.0.1:8077/api/v4/funcionarios]
+OK    Funcionário COM acesso: permissões individuais e convite (código manual sem SMTP)
+OK    Painel de equipe: convite pendente aparece na lista
+OK    Atividade para funcionário sem acesso e conclusão registrada pelo gerente
+OK    Lançamento de atividade já realizada; data futura bloqueada
+OK    Atividade atribuída à Maria (antes do aceite do convite não é possível: só funcionários ativos)
+OK    Central de notificações do gerente (dados reais, prioridades, marcar todas)
+OK    Aceite do convite pela funcionária (link com código) e entrada
+OK    Menu da funcionária mostra só o autorizado
+OK    Acesso direto a rotas não autorizadas mostra "Acesso não autorizado"
+OK    Backend recusa (403) operação não concedida mesmo chamada diretamente  [console: 403 POST http://127.0.0.1:8077/api/v4/pastos]
+OK    Funcionária vê a própria atividade e a notificação de atribuição; conclui
+OK    Funcionária movimenta bovino (permissão concedida) mas não vê botões de venda/morte
+OK    Gerente revoga o acesso: sessão da funcionária é encerrada, cadastro segue ativo  [console: 401 GET http://127.0.0.1:8077/api/v4/auth/sessao]
+OK    Permissões de João (sem acesso) não aparecem; gerente pode conceder acesso depois
+OK    Inativação de pasto com animais é recusada; pasto vazio pode ser inativado e reativado  [console: 409 POST http://127.0.0.1:8077/api/v4/pastos/0c1d936493eb47628531e8d155c8f739/inativar]
+OK    Painel reflete dados reais e cards levam ao filtro
+OK    Persistência: recarregar a página mantém sessão e dados
+OK    Responsividade celular (390px): sem rolagem horizontal; menu recolhível
+OK    Responsividade tablet (820px): sem rolagem horizontal; menu recolhível
+OK    Morte de BR-002 e inativação/reativação de cadastro com motivo
+OK    Isolamento: outra propriedade não vê nada da primeira
+
+RESULTADO: 52/52 passos aprovados
+Erros de console: 6
+  [log] Failed to load resource: the server responded with a status of 401 (Unauthorized) http://127.0.0.1:8077/api/v4/auth/login
+  [log] Failed to load resource: the server responded with a status of 409 (Conflict) http://127.0.0.1:8077/api/v4/bovinos
+  [log] Failed to load resource: the server responded with a status of 400 (Bad Request) http://127.0.0.1:8077/api/v4/funcionarios
+  [log] Failed to load resource: the server responded with a status of 403 (Forbidden) http://127.0.0.1:8077/api/v4/pastos
+  [log] Failed to load resource: the server responded with a status of 401 (Unauthorized) http://127.0.0.1:8077/api/v4/auth/sessao
+  [log] Failed to load resource: the server responded with a status of 409 (Conflict) http://127.0.0.1:8077/api/v4/pastos/0c1d936493eb47628531e8d155c8f739/inativar
+Respostas HTTP >= 400: 6 (esperadas por testes negativos: 6)
+  401 POST http://127.0.0.1:8077/api/v4/auth/login
+  409 POST http://127.0.0.1:8077/api/v4/bovinos
+  400 POST http://127.0.0.1:8077/api/v4/funcionarios
+  403 POST http://127.0.0.1:8077/api/v4/pastos
+  401 GET http://127.0.0.1:8077/api/v4/auth/sessao
+  409 POST http://127.0.0.1:8077/api/v4/pastos/0c1d936493eb47628531e8d155c8f739/inativar

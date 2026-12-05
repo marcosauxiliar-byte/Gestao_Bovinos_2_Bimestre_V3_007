@@ -1,0 +1,41 @@
+sequenceDiagram
+    actor A as Ator
+    participant T as Tela Movimentacoes <br/>(React)
+    participant C as cliente.ts (API)
+    participant R as Aplicacao<br/>(Roteador)
+    participant K as controladores
+    participant S as ServicoMovimentacoes
+    participant E as Esquema<br/>(validacao)
+    participant P as Repositorios (Bovinos, Pastos,<br/>Movimentacoes)
+    participant D as SQLite
+    A->>T: pesquisa e marca os bovinos
+    A->>T: escolhe destino, data e motivo e clica em "Movimentar N bovino(s)"
+    alt seleção maior que as vagas do destino
+        T-->>A: MSGE-99 e botão "Movimentar" desabilitado
+    else nenhum bovino ou campo obrigatório vazio
+        T-->>A: MSGE-04 / MSGE-96 / MSGE-97
+    else dados informados
+        T->>C: api.post('/movimentacoes', dados)
+        C->>R: POST /api/v4/movimentacoes (JSON)
+        R->>K: resolve a rota e o usuário da sessão
+        K->>S: movimentar(contexto, dados)
+        S->>E: validar(dados)
+        S->>P: obter pasto de destino e bovinos (transação)
+        P->>D: SELECT em pastos e bovinos
+        D-->>P: registros
+        alt destino inativo, animal inválido, já no destino ou data inválida
+            S-->>T: 409 MSGE-50 / MSGE-51 / MSGE-49 / MSGE-52
+            T-->>A: mostra a mensagem de erro
+        else vagas insuficientes
+            S-->>T: 409 MSGE-48 (nenhum animal é movimentado)
+            T-->>A: mostra a mensagem de erro
+        else todos válidos
+            S->>P: inserir uma movimentação por bovino (mesmo lote)
+            P->>D: INSERT em movimentacoes, UPDATE bovinos.pasto_id, INSERT historico e notificacoes
+            D-->>P: confirmação (COMMIT)
+            S-->>K: lote_id e quantidade
+            K-->>C: 201 Created
+            C-->>T: resultado
+            T-->>A: MSGS-10
+        end
+    end

@@ -1,0 +1,118 @@
+# 07 — Endpoints da API REST
+
+> Gerado por `scripts/extrair_documentacao.py`: a lista de rotas vem do `Roteador` da aplicação real e os campos do corpo vêm dos objetos `Esquema` usados por cada serviço. A coluna de permissão foi conferida no código de cada serviço (`ctx.exigir` / `_escrita`).
+
+**Total:** 91 rotas — 83 da API V4 (`/api/v4`) e 8 de compatibilidade com o frontend da V3 (`/api`). Rotas públicas: 7.
+
+## Convenções
+
+- Autenticação: cabeçalho `Authorization: Bearer <token>` (exceto rotas públicas).
+- Corpo: JSON com `Content-Type: application/json`, no máximo 64 KB. Campos não declarados são recusados ("Campo não permitido nesta operação: X").
+- Parâmetros de rota: `{id}` = identificador hexadecimal (até 64 caracteres). *Query strings* não declaradas são recusadas ("Parâmetro de consulta não permitido: X").
+- Listas: `{"itens": [...], "total": n}`. Criação: **201**. Erros: `{"error": "mensagem"}`.
+- Status de erro: 400 validação · 401 sessão · 403 permissão · 404 não encontrado · 405 método/DELETE · 409 regra de negócio · 413 corpo grande · 415 sem JSON · 429 tentativas de login · 502 SMTP · 503 banco ocupado.
+- **Toda escrita** exige, além da permissão indicada, que a fazenda esteja ativa. **Nenhum `DELETE`** existe: qualquer DELETE responde 405 "Exclusão definitiva não é permitida. Utilize a inativação, o cancelamento ou a anulação."
+- Rotas `/reativar` e `/cancelar` de convite não exigem corpo; rotas que recebem `MOTIVO` exigem `motivo` (texto, 3 a 300 caracteres).
+
+## API V4
+
+| # | Método | Rota | Permissão | Corpo (campos) | Resposta | Validações / regras |
+|---|---|---|---|---|---|---|
+| 1 | GET | `/api/v4/saude` | pública | — | 200 `{status, versao}` |  |
+| 2 | POST | `/api/v4/auth/cadastro` | pública | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 100 caracteres)<br>`fazenda` (texto, **obrigatório**; mín. 1 caracteres; máx. 100 caracteres)<br>`email` (e-mail, **obrigatório**; mín. 1 caracteres; máx. 254 caracteres)<br>`senha` (senha, **obrigatório**; mín. 8 caracteres; máx. 128 caracteres) | 201 sessão `{token, expira_em, usuario, fazenda}` | e-mail único; limite de tentativas por IP |
+| 3 | POST | `/api/v4/auth/convites/aceitar` | pública | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 100 caracteres)<br>`email` (e-mail, **obrigatório**; mín. 1 caracteres; máx. 254 caracteres)<br>`senha` (senha, **obrigatório**; mín. 8 caracteres; máx. 128 caracteres)<br>`codigo` (texto, **obrigatório**; mín. 1 caracteres; máx. 100 caracteres) | 201 sessão | código válido, não usado, não expirado (48 h) e e-mail igual ao do convite |
+| 4 | POST | `/api/v4/auth/login` | pública | `email` (texto, **obrigatório**; mín. 1 caracteres; máx. 254 caracteres)<br>`senha` (senha, **obrigatório**; mín. 1 caracteres; máx. 128 caracteres) | 200 `{token, expira_em, ...}` | 401 credenciais; 429 após 5 falhas por e-mail / 30 por IP em 15 min |
+| 5 | POST | `/api/v4/auth/logout` | sessão | — | 200 | revoga o token atual |
+| 6 | GET | `/api/v4/auth/sessao` | sessão | — | 200 `{usuario, fazenda, permissoes[]}` |  |
+| 7 | POST | `/api/v4/auth/senha` | sessão | `senha_atual` (senha, **obrigatório**; mín. 1 caracteres; máx. 128 caracteres)<br>`nova_senha` (senha, **obrigatório**; mín. 8 caracteres; máx. 128 caracteres) | 200 | senha atual correta; encerra as outras sessões |
+| 8 | GET | `/api/v4/fazenda` | sessão | — | 200 fazenda |  |
+| 9 | PATCH | `/api/v4/fazenda` | `fazenda.gerenciar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 100 caracteres) | 200 fazenda |  |
+| 10 | POST | `/api/v4/fazenda/inativar` | `fazenda.gerenciar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 |  |
+| 11 | POST | `/api/v4/fazenda/reativar` | `fazenda.gerenciar` | — | 200 |  |
+| 12 | GET | `/api/v4/usuarios` | `painel.consultar` | — | 200 lista | sem `equipe.gerenciar`: só usuários ativos |
+| 13 | POST | `/api/v4/usuarios/{id}/inativar` | `equipe.gerenciar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 | não pode inativar a si mesmo; precisa restar um gerente ativo |
+| 14 | POST | `/api/v4/usuarios/{id}/reativar` | `equipe.gerenciar` | — | 200 |  |
+| 15 | GET | `/api/v4/usuarios/{id}/permissoes` | `equipe.gerenciar` (ou o próprio usuário) | — | 200 |  |
+| 16 | PUT | `/api/v4/usuarios/{id}/permissoes` | `equipe.gerenciar` | `permissoes` (objeto {código: booleano}, **obrigatório**) | 200 | equivalente à rota de funcionário |
+| 17 | GET | `/api/v4/permissoes` | sessão | — | 200 catálogo `{codigo, modulo, descricao, delegavel, padrao}` |  |
+| 18 | GET | `/api/v4/convites` | `equipe.gerenciar` | — | 200 lista |  |
+| 19 | GET | `/api/v4/funcionarios` | `equipe.gerenciar`, `atividades.cadastrar` ou `atividades.consultar` | — | 200 lista | filtro `ativo`; sem `equipe.gerenciar` retorna dados resumidos |
+| 20 | POST | `/api/v4/funcionarios` | `equipe.gerenciar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 100 caracteres)<br>`funcao` (texto, **obrigatório**; mín. 1 caracteres; máx. 60 caracteres)<br>`tipo_vinculo` (escolha, **obrigatório**; valores: Proprietário, CLT, Diarista, Temporário, Terceirizado, Familiar, Outro)<br>`telefone` (telefone)<br>`cpf` (CPF (11 dígitos))<br>`email` (e-mail; mín. 1 caracteres; máx. 254 caracteres)<br>`data_inicio` (data AAAA-MM-DD, **obrigatório**)<br>`data_encerramento` (data AAAA-MM-DD)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>`acesso_sistema` (booleano)<br>`permissoes` (objeto {código: booleano})<br>Proibidos: `usuario_id`, `ativo`, `id`, `fazenda_id` | 201 funcionário (+ `convite` se acesso) | CPF válido e único; e-mail obrigatório com acesso; permissões exclusivas recusadas |
+| 21 | GET | `/api/v4/funcionarios/{id}` | `equipe.gerenciar` (ou o próprio) | — | 200 |  |
+| 22 | PATCH | `/api/v4/funcionarios/{id}` | `equipe.gerenciar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 100 caracteres)<br>`funcao` (texto, **obrigatório**; mín. 1 caracteres; máx. 60 caracteres)<br>`tipo_vinculo` (escolha, **obrigatório**; valores: Proprietário, CLT, Diarista, Temporário, Terceirizado, Familiar, Outro)<br>`telefone` (telefone)<br>`cpf` (CPF (11 dígitos))<br>`email` (e-mail; mín. 1 caracteres; máx. 254 caracteres)<br>`data_inicio` (data AAAA-MM-DD, **obrigatório**)<br>`data_encerramento` (data AAAA-MM-DD)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>Proibidos: `usuario_id`, `ativo`, `id`, `fazenda_id`, `acesso_sistema`, `permissoes` | 200 | cadastro ativo; e-mail de conta já criada não muda |
+| 23 | POST | `/api/v4/funcionarios/{id}/inativar` | `equipe.gerenciar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres)<br>`data_encerramento` (data AAAA-MM-DD; não pode ser futura) | 200 | encerra também o acesso; não pode inativar o próprio cadastro |
+| 24 | POST | `/api/v4/funcionarios/{id}/reativar` | `equipe.gerenciar` | — | 200 |  |
+| 25 | POST | `/api/v4/funcionarios/{id}/acesso/conceder` | `equipe.gerenciar` | `email` (e-mail; mín. 1 caracteres; máx. 254 caracteres)<br>`permissoes` (objeto {código: booleano}) | 200 (+ convite) | funcionário ativo e sem acesso; conta anterior é reativada |
+| 26 | POST | `/api/v4/funcionarios/{id}/acesso/revogar` | `equipe.gerenciar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 | inativa a conta e encerra as sessões |
+| 27 | POST | `/api/v4/funcionarios/{id}/convite` | `equipe.gerenciar` | — | 201 convite `{codigo?, link?, envio}` | acesso concedido e conta ainda não criada |
+| 28 | GET | `/api/v4/funcionarios/{id}/permissoes` | `equipe.gerenciar` (ou o próprio) | — | 200 `{efetivas, especificas, padrao}` |  |
+| 29 | PUT | `/api/v4/funcionarios/{id}/permissoes` | `equipe.gerenciar` | `permissoes` (objeto {código: booleano}, **obrigatório**) | 200 | código existente e delegável; só funcionário com acesso |
+| 30 | POST | `/api/v4/convites` | `equipe.gerenciar` | `email` (e-mail; mín. 1 caracteres; máx. 254 caracteres)<br>`funcionario_id` (texto; mín. 1 caracteres; máx. 64 caracteres) | 201 convite | informe funcionário ou e-mail |
+| 31 | POST | `/api/v4/convites/{id}/cancelar` | `equipe.gerenciar` | — | 200 | convite ainda não usado |
+| 32 | GET | `/api/v4/bovinos` | `bovinos.consultar` | — | 200 página `{itens, total, pagina, por_pagina}` | query: `q, condicao, situacao_alocacao, ativo, pasto_id, sexo, grupo (rebanho/vendidos/mortos/inativos), pagina, por_pagina (≤200)` |
+| 33 | POST | `/api/v4/bovinos` | `bovinos.cadastrar` | `identificacao` (texto, **obrigatório**; mín. 1 caracteres; máx. 40 caracteres)<br>`marca` (texto, **obrigatório**; mín. 1 caracteres; máx. 60 caracteres)<br>`sexo` (escolha, **obrigatório**; valores: Fêmea, Macho)<br>`raca` (texto, **obrigatório**; mín. 1 caracteres; máx. 60 caracteres)<br>`data_nascimento` (data AAAA-MM-DD, **obrigatório**; não pode ser futura)<br>`peso_kg` (decimal, **obrigatório**; máx. 3000; 2 casas decimais)<br>Proibidos: `pasto_id`, `pasto`, `pasto_nome`, `situacao_alocacao`, `condicao`, `ativo`, `id`, `fazenda_id` | 201 bovino (pendente de alocação) | identificação única na fazenda; `pasto_id` proibido |
+| 34 | GET | `/api/v4/bovinos/{id}` | `bovinos.consultar` | — | 200 bovino |  |
+| 35 | PATCH | `/api/v4/bovinos/{id}` | `bovinos.editar` | `marca` (texto, **obrigatório**; mín. 1 caracteres; máx. 60 caracteres)<br>`sexo` (escolha, **obrigatório**; valores: Fêmea, Macho)<br>`raca` (texto, **obrigatório**; mín. 1 caracteres; máx. 60 caracteres)<br>`data_nascimento` (data AAAA-MM-DD, **obrigatório**; não pode ser futura)<br>`peso_kg` (decimal, **obrigatório**; máx. 3000; 2 casas decimais)<br>Proibidos: `pasto_id`, `pasto`, `pasto_nome`, `situacao_alocacao`, `identificacao`, `condicao`, `ativo`, `id`, `fazenda_id` | 200 | cadastro ativo; pasto, condição e identificação não podem ser alterados aqui |
+| 36 | POST | `/api/v4/bovinos/{id}/inativar` | `bovinos.inativar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 | cancela agendamentos pendentes; tira do pasto |
+| 37 | POST | `/api/v4/bovinos/{id}/reativar` | `bovinos.reativar` | — | 200 |  |
+| 38 | POST | `/api/v4/bovinos/{id}/baixa` | `bovinos.venda` (VENDIDO) ou `bovinos.morte` (MORTO) | `condicao` (escolha, **obrigatório**; valores: VENDIDO, MORTO)<br>`data_baixa` (data AAAA-MM-DD, **obrigatório**; não pode ser futura)<br>`motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres)<br>Proibidos: `pasto_id`, `pasto`, `pasto_nome`, `situacao_alocacao` | 200 bovino | ativo e vivo; data ≥ nascimento |
+| 39 | POST | `/api/v4/bovinos/{id}/retificacoes` | `bovinos.retificar` (exclusiva do gerente) | `campo` (escolha, **obrigatório**; valores: condicao, identificacao)<br>`valor_novo` (texto, **obrigatório**; mín. 1 caracteres; máx. 40 caracteres)<br>`motivo` (texto, **obrigatório**; mín. 10 caracteres; máx. 500 caracteres) | 201 | valor novo diferente do atual; motivo ≥ 10 |
+| 40 | GET | `/api/v4/bovinos/{id}/historico` | `historico.consultar` ou `bovinos.consultar` | — | 200 lista | query: `limite` |
+| 41 | GET | `/api/v4/pastos` | `pastos.consultar` ou `movimentacoes.registrar` | — | 200 lista com `ocupacao` e `vagas` | query: `ativo` |
+| 42 | POST | `/api/v4/pastos` | `pastos.cadastrar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 60 caracteres)<br>`tipo` (escolha; valores: Próprio, Alugado)<br>`capacidade` (inteiro, **obrigatório**; mín. 1; máx. 100000)<br>`area_ha` (decimal; máx. 1000000; 2 casas decimais)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>Proibidos: `ativo`, `fazenda_id`, `id` | 201 pasto | nome único entre os ativos |
+| 43 | GET | `/api/v4/pastos/{id}` | `pastos.consultar` | — | 200 |  |
+| 44 | PATCH | `/api/v4/pastos/{id}` | `pastos.editar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 60 caracteres)<br>`tipo` (escolha; valores: Próprio, Alugado)<br>`capacidade` (inteiro, **obrigatório**; mín. 1; máx. 100000)<br>`area_ha` (decimal; máx. 1000000; 2 casas decimais)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>Proibidos: `ativo`, `fazenda_id`, `id` | 200 | capacidade ≥ ocupação atual; pasto ativo |
+| 45 | POST | `/api/v4/pastos/{id}/inativar` | `pastos.inativar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 | sem animais alocados |
+| 46 | POST | `/api/v4/pastos/{id}/reativar` | `pastos.reativar` | — | 200 | nome não pode estar em uso por outro ativo |
+| 47 | GET | `/api/v4/movimentacoes` | `movimentacoes.consultar` | — | 200 lista | query: `bovino_id, pasto_id, lote_id` |
+| 48 | POST | `/api/v4/movimentacoes` | `movimentacoes.registrar` | `bovino_ids` (lista de ids, **obrigatório**; máx. 500 itens)<br>`pasto_destino_id` (texto, **obrigatório**; mín. 1 caracteres; máx. 64 caracteres)<br>`data_movimentacao` (data AAAA-MM-DD; não pode ser futura)<br>`motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 201 `{lote_id, quantidade, movimentacoes[]}` | atômica; capacidade; animais ativos e vivos; até 500 por operação |
+| 49 | POST | `/api/v4/movimentacoes/{id}/estornar` | `movimentacoes.estornar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 201 movimentação de estorno | somente a última do animal; não estornada |
+| 50 | GET | `/api/v4/tipos-vacina` | `vacinas.consultar` | — | 200 lista | query: `ativo` |
+| 51 | POST | `/api/v4/tipos-vacina` | `vacinas.cadastrar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 80 caracteres)<br>`sexo_indicado` (escolha; valores: Fêmea, Macho, Ambos)<br>`idade_indicada` (texto; mín. 1 caracteres; máx. 100 caracteres)<br>`idade_minima_meses` (inteiro; mín. 0; máx. 600)<br>`idade_maxima_meses` (inteiro; mín. 0; máx. 600)<br>`intervalo_reforco_dias` (inteiro; mín. 1; máx. 3650)<br>`intervalo_minimo_dias` (inteiro; mín. 1; máx. 3650)<br>`dose_unica` (booleano)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>Proibidos: `ativo`, `id`, `fazenda_id` | 201 | nome único entre ativos; idade mín. ≤ máx.; dose única sem reforço |
+| 52 | GET | `/api/v4/tipos-vacina/{id}` | `vacinas.consultar` | — | 200 |  |
+| 53 | PATCH | `/api/v4/tipos-vacina/{id}` | `vacinas.editar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 80 caracteres)<br>`sexo_indicado` (escolha; valores: Fêmea, Macho, Ambos)<br>`idade_indicada` (texto; mín. 1 caracteres; máx. 100 caracteres)<br>`idade_minima_meses` (inteiro; mín. 0; máx. 600)<br>`idade_maxima_meses` (inteiro; mín. 0; máx. 600)<br>`intervalo_reforco_dias` (inteiro; mín. 1; máx. 3650)<br>`intervalo_minimo_dias` (inteiro; mín. 1; máx. 3650)<br>`dose_unica` (booleano)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>Proibidos: `ativo`, `id`, `fazenda_id` | 200 |  |
+| 54 | POST | `/api/v4/tipos-vacina/{id}/inativar` | `vacinas.inativar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 |  |
+| 55 | POST | `/api/v4/tipos-vacina/{id}/reativar` | `vacinas.reativar` | — | 200 |  |
+| 56 | GET | `/api/v4/medicamentos` | `medicamentos.consultar` | — | 200 lista | query: `ativo` |
+| 57 | POST | `/api/v4/medicamentos` | `medicamentos.cadastrar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 80 caracteres)<br>`principio_ativo` (texto; mín. 1 caracteres; máx. 100 caracteres)<br>`apresentacao` (texto; mín. 1 caracteres; máx. 100 caracteres)<br>`unidade_dose` (escolha; valores: mL, mg, g, UI, dose, comprimido, outro)<br>`carencia_carne_dias` (inteiro; mín. 0; máx. 3650)<br>`carencia_leite_dias` (inteiro; mín. 0; máx. 3650)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>Proibidos: `ativo`, `id`, `fazenda_id` | 201 | nome único entre ativos |
+| 58 | GET | `/api/v4/medicamentos/{id}` | `medicamentos.consultar` | — | 200 |  |
+| 59 | PATCH | `/api/v4/medicamentos/{id}` | `medicamentos.editar` | `nome` (texto, **obrigatório**; mín. 1 caracteres; máx. 80 caracteres)<br>`principio_ativo` (texto; mín. 1 caracteres; máx. 100 caracteres)<br>`apresentacao` (texto; mín. 1 caracteres; máx. 100 caracteres)<br>`unidade_dose` (escolha; valores: mL, mg, g, UI, dose, comprimido, outro)<br>`carencia_carne_dias` (inteiro; mín. 0; máx. 3650)<br>`carencia_leite_dias` (inteiro; mín. 0; máx. 3650)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>Proibidos: `ativo`, `id`, `fazenda_id` | 200 |  |
+| 60 | POST | `/api/v4/medicamentos/{id}/inativar` | `medicamentos.inativar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 |  |
+| 61 | POST | `/api/v4/medicamentos/{id}/reativar` | `medicamentos.reativar` | — | 200 |  |
+| 62 | GET | `/api/v4/vacinacoes` | `vacinacoes.consultar` | — | 200 lista | query: `status, bovino_id, tipo_vacina_id` |
+| 63 | POST | `/api/v4/vacinacoes/agendamentos` | `vacinacoes.agendar` | `bovino_ids` (lista de ids, **obrigatório**; máx. 500 itens)<br>`tipo_vacina_id` (texto, **obrigatório**; mín. 1 caracteres; máx. 64 caracteres)<br>`data_prevista` (data AAAA-MM-DD, **obrigatório**; não pode ser passada)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres) | 201 `{quantidade, ...}` | um pendente por bovino e vacina; regras do tipo de vacina |
+| 64 | POST | `/api/v4/vacinacoes/aplicacoes` | `vacinacoes.aplicar` | `bovino_ids` (lista de ids, **obrigatório**; máx. 500 itens)<br>`tipo_vacina_id` (texto, **obrigatório**; mín. 1 caracteres; máx. 64 caracteres)<br>`data_aplicacao` (data AAAA-MM-DD, **obrigatório**; não pode ser futura)<br>`dose` (texto; mín. 1 caracteres; máx. 40 caracteres)<br>`lote_produto` (texto; mín. 1 caracteres; máx. 60 caracteres)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres) | 201 `{quantidade, ...}` | regras de sexo, idade, dose única, intervalo; baixa agendamento pendente |
+| 65 | POST | `/api/v4/vacinacoes/{id}/aplicar` | `vacinacoes.aplicar` | `data_aplicacao` (data AAAA-MM-DD, **obrigatório**; não pode ser futura)<br>`dose` (texto; mín. 1 caracteres; máx. 40 caracteres)<br>`lote_produto` (texto; mín. 1 caracteres; máx. 60 caracteres)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres) | 200 | somente agendamento PENDENTE |
+| 66 | POST | `/api/v4/vacinacoes/{id}/cancelar` | `vacinacoes.cancelar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 | somente PENDENTE |
+| 67 | POST | `/api/v4/vacinacoes/{id}/anular` | `vacinacoes.anular` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 | somente APLICADA |
+| 68 | POST | `/api/v4/vacinacoes/{id}/retificar` | `vacinacoes.anular` + `vacinacoes.aplicar` | `data_aplicacao` (data AAAA-MM-DD, **obrigatório**; não pode ser futura)<br>`motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres)<br>`dose` (texto; mín. 1 caracteres; máx. 40 caracteres)<br>`lote_produto` (texto; mín. 1 caracteres; máx. 60 caracteres)<br>`observacoes` (texto; mín. 1 caracteres; máx. 500 caracteres) | 201 | anula a aplicação e lança a correta |
+| 69 | GET | `/api/v4/manejos` | `manejos.consultar` | — | 200 lista | query: `bovino_id, status` |
+| 70 | POST | `/api/v4/manejos` | `manejos.registrar` | `bovino_id` (texto, **obrigatório**; mín. 1 caracteres; máx. 64 caracteres)<br>`categoria` (escolha, **obrigatório**; valores: Cuidados diários, Lactação, Reprodução, Medicamento, Vermífugo, Outro)<br>`descricao` (texto, **obrigatório**; mín. 1 caracteres; máx. 500 caracteres)<br>`data_manejo` (data AAAA-MM-DD, **obrigatório**; não pode ser futura)<br>`medicamento_id` (texto; mín. 1 caracteres; máx. 64 caracteres)<br>`dose` (decimal; máx. 100000; 3 casas decimais)<br>`unidade_dose` (escolha; valores: mL, mg, g, UI, dose, comprimido, outro)<br>`via_aplicacao` (texto; mín. 1 caracteres; máx. 60 caracteres) | 201 | bovino ativo; data ≥ nascimento e ≤ baixa; medicamento ativo; unidade se houver dose |
+| 71 | POST | `/api/v4/manejos/{id}/anular` | `manejos.anular` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 | não anulado |
+| 72 | GET | `/api/v4/atividades` | `atividades.consultar`, `.concluir` ou `.cadastrar` | — | 200 lista | sem `atividades.consultar`: só as próprias; query `status` |
+| 73 | POST | `/api/v4/atividades` | `atividades.cadastrar` | `descricao` (texto, **obrigatório**; mín. 1 caracteres; máx. 300 caracteres)<br>`responsavel_id` (texto, **obrigatório**; mín. 1 caracteres; máx. 64 caracteres)<br>`prazo` (data AAAA-MM-DD; não pode ser passada)<br>`bovino_id` (texto; mín. 1 caracteres; máx. 64 caracteres)<br>`pasto_id` (texto; mín. 1 caracteres; máx. 64 caracteres) | 201 | responsável ativo; prazo ≥ hoje; bovino/pasto ativos |
+| 74 | POST | `/api/v4/atividades/realizadas` | `atividades.cadastrar` | `descricao` (texto, **obrigatório**; mín. 1 caracteres; máx. 300 caracteres)<br>`executado_por` (texto, **obrigatório**; mín. 1 caracteres; máx. 64 caracteres)<br>`data_execucao` (data AAAA-MM-DD, **obrigatório**; não pode ser futura)<br>`observacao_execucao` (texto; mín. 1 caracteres; máx. 500 caracteres)<br>`bovino_id` (texto; mín. 1 caracteres; máx. 64 caracteres)<br>`pasto_id` (texto; mín. 1 caracteres; máx. 64 caracteres) | 201 | data de execução ≤ hoje; executor ativo |
+| 75 | POST | `/api/v4/atividades/{id}/concluir` | responsável com `atividades.concluir` ou `atividades.cadastrar` | `executado_por` (texto; mín. 1 caracteres; máx. 64 caracteres)<br>`data_execucao` (data AAAA-MM-DD; não pode ser futura)<br>`observacao_execucao` (texto; mín. 1 caracteres; máx. 500 caracteres) | 200 | somente PENDENTE; outro executor só com `atividades.cadastrar` |
+| 76 | POST | `/api/v4/atividades/{id}/cancelar` | `atividades.cancelar` | `motivo` (texto, **obrigatório**; mín. 3 caracteres; máx. 300 caracteres) | 200 | somente PENDENTE |
+| 77 | GET | `/api/v4/historico` | `historico.consultar` | — | 200 lista | query: `bovino_id, limite` |
+| 78 | GET | `/api/v4/auditoria` | `auditoria.consultar` (gerente) | — | 200 lista | query: `entidade, registro_id, acao, usuario_id, limite` |
+| 79 | GET | `/api/v4/painel/indicadores` | `painel.consultar` | — | 200 indicadores (cada bloco só com a permissão do módulo) |  |
+| 80 | GET | `/api/v4/notificacoes` | `notificacoes.consultar` | — | 200 `{itens, por_prioridade, ...}` | query: `prioridade, leitura, situacao`; só notificações das permissões do usuário |
+| 81 | GET | `/api/v4/notificacoes/contador` | `notificacoes.consultar` | — | 200 `{nao_lidas, por_prioridade}` |  |
+| 82 | POST | `/api/v4/notificacoes/ler-todas` | `notificacoes.consultar` | `prioridade` (escolha; valores: ALTA, MEDIA, INFORMATIVA) | 200 `{marcadas}` |  |
+| 83 | POST | `/api/v4/notificacoes/{id}/ler` | `notificacoes.consultar` | — | 200 | notificação visível ao usuário |
+
+## API de compatibilidade (V3)
+
+Mantida para o frontend antigo durante a transição. Todas as operações passam pelos serviços da V4, com as mesmas permissões e regras.
+
+| Método | Rota | Pública | Finalidade |
+|---|---|---|---|
+| POST | `/api/register` | sim | Cadastro do fazendeiro (formato V3) → `ServicoAutenticacao.cadastrar_fazendeiro` |
+| POST | `/api/join` | sim | Aceite de convite (formato V3) |
+| POST | `/api/login` | sim | Login (formato V3) |
+| POST | `/api/logout` | não | Logout |
+| GET | `/api/state` | não | Estado completo no formato V3, só com as coleções que o usuário pode consultar |
+| POST | `/api/invite` | não | Convite (exige `equipe.gerenciar`) |
+| POST | `/api/save` | não | Gravação de um registro V3 (`kind` + `data`) convertida para os serviços V4, com as mesmas permissões |
+| POST | `/api/batch` | não | Operações V3 em lote convertidas para os serviços V4 |

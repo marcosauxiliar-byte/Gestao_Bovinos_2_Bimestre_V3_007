@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor A as Ator
+    participant T as Tela Vacinacoes <br/>(React)
+    participant C as cliente.ts (API)
+    participant R as Aplicacao<br/>(Roteador)
+    participant K as controladores
+    participant S as ServicoVacinacoes
+    participant E as Esquema<br/>(validacao)
+    participant P as Repositorios (TiposVacina,<br/>Vacinacoes)
+    participant D as SQLite
+    A->>T: escolhe "Aplicação direta" e marca os bovinos
+    A->>T: escolhe a vacina, informa data, dose e lote e clica em "Registrar aplicação (N)"
+    alt nenhum bovino ou campo obrigatório vazio
+        T-->>A: MSGE-04 / MSGE-96 / MSGE-97
+    else dados informados
+        T->>C: api.post('/vacinacoes/aplicacoes', dados)
+        C->>R: POST /api/v4/vacinacoes/aplicacoes (JSON)
+        R->>K: resolve a rota e o usuário da sessão
+        K->>S: aplicar(contexto, dados)
+        S->>E: validar(dados)
+        S->>P: obter tipo de vacina, bovinos e aplicações anteriores
+        P->>D: SELECT em tipos_vacina, bovinos e vacinacoes
+        D-->>P: registros
+        alt vacina inativa ou bovino inapto
+            S-->>T: 409 MSGE-60 / MSGE-68 / MSGE-61 / MSGE-62 / MSGE-63
+            T-->>A: mostra a mensagem de erro
+        else dose única, intervalo ou duplicidade
+            S-->>T: 409 MSGE-64 / MSGE-65 / MSGE-66
+            T-->>A: mostra a mensagem de erro
+        else todos aptos
+            S->>P: inserir aplicações e baixar agendamentos pendentes
+            P->>D: INSERT e UPDATE em vacinacoes, INSERT historico (COMMIT)
+            D-->>P: confirmação
+            S-->>K: quantidade registrada
+            K-->>C: 201 Created
+            C-->>T: resultado
+            T-->>A: MSGS-11
+        end
+    end

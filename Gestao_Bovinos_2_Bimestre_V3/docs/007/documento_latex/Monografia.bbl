@@ -1,0 +1,37 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.6 }
+
+\bibitem[{BRASIL} 2018]{brasil2018lgpd}
+\abntrefinfo{{BRASIL}}{{BRASIL}}{2018}
+{{BRASIL}. \emph{Lei n\textordmasculine{} 13.709, de 14 de agosto de 2018: Lei
+  Geral de Prote{\c{c}}{\~a}o de Dados Pessoais (LGPD)}. 2018. Bras{\'\i}lia,
+  DF: Presid{\^e}ncia da Rep{\'u}blica. Dispon{\'\i}vel em:
+  \url{https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm}.}
+
+\bibitem[Fielding 2000]{fielding2000}
+\abntrefinfo{Fielding}{FIELDING}{2000}
+{FIELDING, R.~T.
+\emph{Architectural Styles and the Design of Network-based Software
+  Architectures}.
+Tese (Doutorado) --- University of California, Irvine, Irvine, 2000.}
+
+\bibitem[{OBJECT MANAGEMENT GROUP} 2017]{omg2017uml}
+\abntrefinfo{{OBJECT MANAGEMENT GROUP}}{{OBJECT MANAGEMENT GROUP}}{2017}
+{{OBJECT MANAGEMENT GROUP}. \emph{OMG Unified Modeling Language (OMG UML),
+  Version 2.5.1}.
+[S.l.], 2017. Disponível em: \url{https://www.omg.org/spec/UML/2.5.1}.}
+
+\bibitem[Pressman e Maxim 2020]{pressman2020}
+\abntrefinfo{Pressman e Maxim}{PRESSMAN; MAXIM}{2020}
+{PRESSMAN, R.~S.; MAXIM, B.~R. \emph{Software Engineering: a practitioner's
+  approach}. 9. ed. New York: McGraw-Hill Education, 2020.}
+
+\bibitem[Sommerville 2016]{sommerville2016}
+\abntrefinfo{Sommerville}{SOMMERVILLE}{2016}
+{SOMMERVILLE, I. \emph{Software Engineering}. 10. ed. Boston: Pearson, 2016.}
+
+\end{thebibliography}

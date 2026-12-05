@@ -1,0 +1,51 @@
+sequenceDiagram
+    actor A as Gerente
+    participant T as Tela NovoFuncionario <br/>(React)
+    participant C as cliente.ts (API)
+    participant R as Aplicacao<br/>(Roteador)
+    participant K as controladores
+    participant S as ServicoEquipe
+    participant E as Esquema<br/>(validacao)
+    participant P as Repositorios (Funcionarios,<br/>Permissoes, Convites)
+    participant D as SQLite
+    participant M as EnviadorEmail (SMTP)
+    A->>T: clica em "+ Novo funcionário"
+    T-->>A: mostra o formulário com os campos em branco
+    A->>T: preenche os dados, escolhe o acesso e clica em "Cadastrar funcionário"
+    alt campo obrigatório vazio
+        T-->>A: MSGE-96 / MSGE-97
+    else campos preenchidos
+        T->>C: api.post('/funcionarios', dados)
+        C->>R: POST /api/v4/funcionarios (JSON)
+        R->>K: resolve a rota e o usuário da sessão
+        K->>S: criar_funcionario(contexto, dados)
+        S->>E: validar(dados)
+        alt CPF inválido
+            S-->>T: 400 MSGE-27
+            T-->>A: mostra a mensagem de erro
+        else dados válidos
+            S->>P: cpf_em_uso / email_em_uso
+            P->>D: SELECT em funcionarios e usuarios
+            D-->>P: resultado
+            alt CPF ou e-mail repetido, e-mail ausente ou permissão exclusiva
+                S-->>T: 409 MSGE-76 / MSGE-19 / MSGE-77 / MSGE-84
+                T-->>A: mostra a mensagem de erro
+            else válido
+                S->>P: inserir funcionário e permissões
+                P->>D: INSERT em funcionarios e funcionario_permissoes
+                opt acesso ao sistema = Sim
+                    S->>P: criar convite (48 h)
+                    P->>D: INSERT em convites
+                    alt SMTP configurado
+                        S->>M: enviar(e-mail com código e link)
+                    else sem SMTP
+                        S-->>S: devolve o código para entrega manual
+                    end
+                end
+                S-->>K: funcionário (e convite)
+                K-->>C: 201 Created
+                C-->>T: resultado
+                T-->>A: sem acesso: abre a tela do funcionário, com acesso: MSGS-22 (código) ou MSGS-23 (e-mail enviado)
+            end
+        end
+    end

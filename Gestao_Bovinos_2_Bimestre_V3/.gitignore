@@ -1,0 +1,54 @@
+# Dependências e builds
+node_modules/
+*.tsbuildinfo
+.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Bancos de dados (dados reais da fazenda nunca vão para o Git)
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-journal
+
+# Saídas da migração V3 -> V4 (contêm dados operacionais)
+migracao_saida/
+*.relatorio_migracao.json
+*.relatorio_migracao.md
+
+# Credenciais e variáveis de ambiente (SMTP etc.)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backups locais
+backups/
+*.bak
+*.zip
+
+# Logs e temporários
+frontend/e2e/saida/
+*.log
+npm-debug.log*
+coverage/
+.tmp/
+tmp/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json

@@ -1,0 +1,109 @@
+\chapter{Testes} \label{cap:testes}
+
+Os testes foram feitos em duas frentes: casos de teste funcionais, executados na interface do sistema a partir dos fluxos principais e alternativos dos casos de uso do Capítulo 6, e testes automatizados do \textit{back-end}. Todos usam dados fictícios e banco de dados temporário.
+
+\section{Elaboração do Plano de Testes}
+
+Cada caso de teste indica o cenário executado e o resultado esperado, com a mensagem do sistema que deve aparecer (Seção \ref{sec:mensagens}).
+
+\subsection{Plano de Testes do Caso de Uso Gerenciar Bovinos}
+
+\begin{longtable}{|l|R{8.6cm}|R{4.8cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID} & \cellcolor{gray!72}\textbf{Cenário} & \cellcolor{gray!72}\textbf{Resultado esperado} \\ \hline
+\endhead
+         CT-01 & Com o gerente autenticado, abrir “+ Novo bovino”, preencher identificação 101, marca, sexo, raça, nascimento 10/02/2025 e peso 250 e clicar em “Salvar”. & MSGS-01 e abertura da ficha do bovino. \\ \hline
+         CT-02 & Abrir “+ Novo bovino” e clicar em “Salvar” sem preencher nada. & MSGE-96 no primeiro campo vazio; nada é gravado. \\ \hline
+         CT-03 & Preencher o cadastro com nascimento 10/01/2027 e clicar em “Salvar”. & MSGE-98 junto ao campo; nada é gravado. \\ \hline
+         CT-04 & Preencher o cadastro com a identificação 001, já existente, e clicar em “Salvar”. & MSGE-35; nada é gravado. \\ \hline
+         CT-05 & Na pesquisa de bovinos, informar 999 e clicar em “Pesquisar”. & MSGE-12. \\ \hline
+         CT-06 & Abrir a ficha do bovino 101, clicar em “Editar”, alterar o peso para 260 e salvar. & MSGS-02. \\ \hline
+         CT-07 & Na ficha do bovino 101, clicar em “Registrar venda”, informar data 03/12/2026 e motivo e confirmar. & MSGC-01 e depois MSGS-03. \\ \hline
+    \caption{Plano de testes -- Gerenciar Bovinos.}
+\end{longtable}
+
+\subsection{Plano de Testes do Caso de Uso Movimentar Bovinos}
+
+\begin{longtable}{|l|R{8.6cm}|R{4.8cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID} & \cellcolor{gray!72}\textbf{Cenário} & \cellcolor{gray!72}\textbf{Resultado esperado} \\ \hline
+\endhead
+         CT-08 & Pesquisar, marcar os bovinos 004 e 006, escolher o Piquete Maternidade, informar data e motivo e clicar em “Movimentar 2 bovino(s)”. & MSGS-10. \\ \hline
+         CT-09 & Marcar o bovino 001, escolher o destino e a data, deixar o motivo em branco e clicar em “Movimentar”. & MSGE-96; nada é gravado. \\ \hline
+         CT-10 & Marcar 5 bovinos e escolher o Pasto da Serra, que tem 4 vagas. & MSGE-99 e botão desabilitado; pela API, MSGE-48. \\ \hline
+    \caption{Plano de testes -- Movimentar Bovinos.}
+\end{longtable}
+
+\subsection{Plano de Testes do Caso de Uso Gerenciar Vacinações}
+
+\begin{longtable}{|l|R{8.6cm}|R{4.8cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID} & \cellcolor{gray!72}\textbf{Cenário} & \cellcolor{gray!72}\textbf{Resultado esperado} \\ \hline
+\endhead
+         CT-11 & Escolher “Aplicação direta”, marcar os bovinos 001 e 002, escolher Raiva, data 03/12/2026, e clicar em “Registrar aplicação (2)”. & MSGS-11. \\ \hline
+         CT-12 & Aplicar Brucelose (indicada para fêmeas) no bovino 001, que é macho. & MSGE-61; nada é gravado. \\ \hline
+         CT-13 & Repetir a aplicação de Raiva no bovino 001 na mesma data. & MSGE-66; nada é gravado. \\ \hline
+    \caption{Plano de testes -- Gerenciar Vacinações.}
+\end{longtable}
+
+\subsection{Plano de Testes do Caso de Uso Gerenciar Funcionários e Permissões}
+
+\begin{longtable}{|l|R{8.6cm}|R{4.8cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID} & \cellcolor{gray!72}\textbf{Cenário} & \cellcolor{gray!72}\textbf{Resultado esperado} \\ \hline
+\endhead
+         CT-14 & Cadastrar o funcionário Antônio Ribeiro sem acesso ao sistema. & Funcionário gravado e tela do funcionário aberta. \\ \hline
+         CT-15 & Cadastrar funcionário com CPF 111.111.111-11. & MSGE-27; nada é gravado. \\ \hline
+         CT-16 & Cadastrar funcionário com acesso e o e-mail gerente@exemplo.com, já usado. & MSGE-19; nada é gravado. \\ \hline
+         CT-17 & Cadastrar funcionário com acesso e e-mail novo, sem SMTP configurado. & MSGS-22 com o código do convite. \\ \hline
+         CT-18 & Com o convite, criar a senha do funcionário e, com a conta dele (sem a permissão bovinos.cadastrar), tentar cadastrar um bovino pela API. & MSGE-22 (HTTP 403). \\ \hline
+         CT-19 & Com a mesma conta, registrar um manejo, para o qual o funcionário tem permissão. & Operação aceita. \\ \hline
+    \caption{Plano de testes -- Gerenciar Funcionários e Permissões.}
+\end{longtable}
+
+\section{Execução do Plano de Testes}
+
+Os casos de teste foram executados em 04/12/2026 na versão atual do sistema, com navegador Google Chrome em português, por meio de um roteiro automatizado que reproduz as ações do usuário na tela. Os casos CT-03 e CT-10 também foram verificados enviando a operação diretamente à API, para confirmar que o servidor aplica a mesma regra quando a validação da tela é contornada.
+
+\begin{longtable}{|l|R{10.6cm}|l|} \hline
+         \cellcolor{gray!72}\textbf{ID} & \cellcolor{gray!72}\textbf{Resultado obtido} & \cellcolor{gray!72}\textbf{Situação} \\ \hline
+\endhead
+         CT-01 & MSGS-01 “Bovino cadastrado com sucesso. Ele está pendente de alocação.” e ficha aberta. & Aprovado \\ \hline
+         CT-02 & MSGE-96 “Preencha este campo.” no campo Identificação. & Aprovado \\ \hline
+         CT-03 & MSGE-98 “O valor deve ser 04/12/2026 ou anterior.”; pela API, MSGE-03 (HTTP 400). & Aprovado \\ \hline
+         CT-04 & MSGE-35 “Identificação já cadastrada nesta propriedade”. & Aprovado \\ \hline
+         CT-05 & MSGE-12 “Nenhum bovino encontrado com esses critérios.”. & Aprovado \\ \hline
+         CT-06 & MSGS-02 “Dados atualizados.”. & Aprovado \\ \hline
+         CT-07 & Diálogo MSGC-01 exibido; MSGS-03 “Venda registrada.”. & Aprovado \\ \hline
+         CT-08 & MSGS-10 “2 bovino(s) movimentado(s) para Piquete Maternidade.”. & Aprovado \\ \hline
+         CT-09 & MSGE-96 “Preencha este campo.” no campo Motivo. & Aprovado \\ \hline
+         CT-10 & MSGE-99 “5 bovino(s) entrando · 4 vaga(s) disponível(is) — capacidade insuficiente.” e botão desabilitado; pela API, MSGE-48 (HTTP 409) e nenhum animal movimentado. & Aprovado \\ \hline
+         CT-11 & MSGS-11 “2 aplicação(ões) registrada(s).”. & Aprovado \\ \hline
+         CT-12 & MSGE-61 “Brucelose é indicada somente para fêmeas; o bovino 001 é macho”. & Aprovado \\ \hline
+         CT-13 & MSGE-66 “Aplicação de Raiva já registrada para o bovino 001 em 03/12/2026”. & Aprovado \\ \hline
+         CT-14 & Tela do funcionário “Antônio Ribeiro” aberta (sem mensagem). & Aprovado \\ \hline
+         CT-15 & MSGE-27 “CPF: inválido”; permanece na tela de cadastro. & Aprovado \\ \hline
+         CT-16 & MSGE-19 “E-mail já cadastrado”; permanece na tela de cadastro. & Aprovado \\ \hline
+         CT-17 & Tela “Funcionário cadastrado” com MSGS-22, código, link de aceite e validade de 48 horas. & Aprovado \\ \hline
+         CT-18 & MSGE-22 “Você não tem permissão para realizar esta operação” (HTTP 403). & Aprovado \\ \hline
+         CT-19 & Manejo gravado (HTTP 200). & Aprovado \\ \hline
+    \caption{Execução dos casos de teste.}
+    \label{tab:execucao}
+\end{longtable}
+
+\subsection{Testes automatizados do \textit{back-end}}
+
+Na mesma data foi executada a suíte de testes automatizados do \textit{back-end} (\textit{unittest}), que cobre as regras de negócio, as permissões, a API e a migração de dados: 108 testes executados, todos aprovados.
+
+\subsection{Resultados consolidados}
+
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{|p{9cm}|p{5cm}|} \hline
+         \cellcolor{gray!72}\textbf{Verificação} & \cellcolor{gray!72}\textbf{Resultado} \\ \hline
+         Casos de teste funcionais (Tabela \ref{tab:execucao}) & 19 de 19 aprovados \\ \hline
+         Testes automatizados do \textit{back-end} & 108 de 108 aprovados \\ \hline
+         Execução Docker & Não executada \\ \hline
+         Envio real de convite por SMTP & Não testado (SMTP não configurado) \\ \hline
+    \end{tabular}
+    \caption{Resultados da validação técnica.}
+    \label{tab:resultados}
+\end{table}
+
+Os testes foram feitos em ambiente local e não comprovam o funcionamento em hospedagem externa, que ainda não foi validada.

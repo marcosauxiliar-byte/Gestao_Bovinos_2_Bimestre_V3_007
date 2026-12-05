@@ -1,0 +1,18 @@
+digraph UC {
+graph [rankdir=LR, nodesep=0.25, ranksep=1.3, fontname="Helvetica", pad=0.3, imagepath="."];
+node [fontname="Helvetica", fontsize=11];
+edge [arrowhead=none, color="#333333"];
+F [shape=none, label=<<TABLE BORDER="0"><TR><TD><IMG SRC="ator.png"/></TD></TR><TR><TD>Funcionário<BR/>(com acesso)</TD></TR></TABLE>>];
+G [shape=none, label=<<TABLE BORDER="0"><TR><TD><IMG SRC="ator.png"/></TD></TR><TR><TD>Gerente</TD></TR></TABLE>>];
+G -> F [arrowhead=empty, style=solid, constraint=false, dir=forward];
+subgraph cluster_s { label="Sistema Gestão de Bovinos"; fontsize=13; style=rounded; color="#2f5d3a"; penwidth=1.5;
+ node [shape=ellipse, style=filled, fillcolor="#fff6d5", color="#8a6d00", width=2.9];
+ UC01 [label="UC-01 Gerenciar Bovinos"]; UC02 [label="UC-02 Gerenciar Manejo"]; UC03 [label="UC-03 Gerenciar Pastos"];
+ UC04 [label="UC-04 Movimentar Bovinos"]; UC05 [label="UC-05 Gerenciar Vacinações"]; UC06 [label="UC-06 Gerenciar Medicamentos"];
+ UC08 [label="UC-08 Gerenciar Atividades"]; UC09 [label="UC-09 Consultar Histórico"]; UC10 [label="UC-10 Gerenciar Autenticação\ne Configurações"];
+ UC11 [label="UC-11 Consultar Painel de Controle"]; UC12 [label="UC-12 Gerenciar Notificações"];
+ UC07 [label="UC-07 Gerenciar Funcionários\ne Permissões"]; UC13 [label="UC-13 Retificar Registros"]; UC14 [label="UC-14 Gerenciar Propriedade"];
+}
+F -> {UC01 UC02 UC03 UC04 UC05 UC06 UC08 UC09 UC10 UC11 UC12};
+G -> {UC07 UC13 UC14};
+}

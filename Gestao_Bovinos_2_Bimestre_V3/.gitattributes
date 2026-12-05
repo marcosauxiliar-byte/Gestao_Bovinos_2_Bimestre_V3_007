@@ -1,0 +1,7 @@
+# Normaliza finais de linha (Windows/Linux) e marca binários
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.sqlite3 binary

@@ -1,0 +1,17 @@
+OK    Montagem da imagem: testes excluídos, frontend compilado incluído
+OK    HEALTHCHECK do Dockerfile retorna sucesso
+OK    GET /api/v4/saude  — {"status": "ok", "versao": "4.0.0-etapa3"}
+OK    Frontend servido na raiz (index.html)
+OK    Rota da SPA (/bovinos/{id}) devolve index.html
+OK    Rota da SPA (/funcionarios) devolve index.html
+OK    API desconhecida responde 404 em JSON (não cai na SPA)
+OK    DELETE recusado (405: sem exclusão definitiva)
+OK    Cadastro do proprietário pela API  — HTTP 201
+OK    Login
+OK    Cadastro de pasto
+OK    Cadastro de bovino
+OK    Persistência após recriar o processo sobre o mesmo volume  — antes={'bovinos': 1, 'pastos': 1} depois={'bovinos': 1, 'pastos': 1}
+OK    Backup on-line íntegro (integrity_check)  — integrity=ok bovinos=1
+OK    Restauração em volume novo: login e dados conferem  — restaurado={'bovinos': 1, 'pastos': 1}
+
+RESULTADO: 15/15 verificações aprovadas (simulação sem Docker)

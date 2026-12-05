@@ -1,0 +1,5 @@
+python -m unittest discover -s backend/v4/testes  (03/12/2026)
+Ran 105 tests in 101.781s
+
+OK
+exit=0

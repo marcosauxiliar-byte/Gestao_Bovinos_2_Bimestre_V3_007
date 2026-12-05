@@ -1,0 +1,45 @@
+sequenceDiagram
+    actor A as Ator
+    participant T as Tela NovoBovino <br/>(React)
+    participant C as cliente.ts (API)
+    participant R as Aplicacao<br/>(Roteador)
+    participant K as controladores
+    participant S as ServicoBovinos
+    participant E as Esquema<br/>(validacao)
+    participant P as RepositorioBovinos
+    participant D as SQLite
+    A->>T: clica em "+ Novo bovino"
+    T-->>A: mostra o formulário com os campos em branco
+    A->>T: preenche os campos e clica em "Salvar"
+    alt campo obrigatório vazio ou data futura
+        T-->>A: MSGE-96 / MSGE-97 / MSGE-98 (validação do navegador)
+    else campos preenchidos
+        T->>C: api.post('/bovinos', dados)
+        C->>R: POST /api/v4/bovinos (JSON)
+        R->>K: resolve a rota e o usuário da sessão
+        K->>S: criar(contexto, dados)
+        S->>S: _escrita(contexto, "bovinos.cadastrar")
+        S->>E: ESQ_CRIAR.validar(dados)
+        alt data de nascimento futura ou campo inválido
+            E-->>S: ErroValidacao
+            S-->>T: 400 MSGE-03 / MSGE-27
+            T-->>A: mostra a mensagem de erro
+        else dados válidos
+            S->>P: identificacao_em_uso(fazenda, identificacao)
+            P->>D: SELECT em bovinos
+            D-->>P: resultado
+            alt identificação já cadastrada
+                S-->>T: 409 MSGE-35
+                T-->>A: mostra a mensagem de erro
+            else identificação livre
+                S->>P: inserir(fazenda, usuario, dados)
+                P->>D: INSERT em bovinos (sem pasto) e historico
+                D-->>P: id do bovino
+                P-->>S: bovino gravado
+                S-->>K: bovino (pendente de alocação)
+                K-->>C: 201 Created
+                C-->>T: bovino
+                T-->>A: MSGS-01 e abre a ficha do bovino
+            end
+        end
+    end

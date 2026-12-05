@@ -1,0 +1,104 @@
+digraph A {
+graph [rankdir=TB, nodesep=0.15, ranksep=0.25, forcelabels=true, fontname="Helvetica", pad=0.25, newrank=true];
+node [fontname="Helvetica", fontsize=17, shape=box, style="rounded,filled"];
+edge [color="#333333", fontname="Helvetica", fontsize=15, arrowsize=0.7];
+ini [shape=circle, style=filled, fillcolor=black, label="", width=0.25];
+fim [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.18];
+n1 [label="Seleciona a opção\n“Funcionários” no\nmenu", fillcolor="#e3ecf8", color="#2b4a7a"];
+ini -> n1;
+n2 [label="Mostra a lista da\nequipe", fillcolor="#e6f2e6", color="#2f5d3a"];
+n1 -> n2;
+op [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.35, height=0.35];
+n2 -> op [label="Qual opção o\nator escolheu?", fontcolor="#5a4800"];
+merge [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.4, height=0.4];
+n3 [label="Clica em “+ Novo\nfuncionário”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n3 [label="Cadastrar" fontcolor="#8a6d00"];
+n4 [label="Mostra o formulário\ncom os campos em\nbranco", fillcolor="#e6f2e6", color="#2f5d3a"];
+n3 -> n4;
+n5 [label="Preenche os dados,\nescolhe o acesso e\nclica em “Cadastrar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+n4 -> n5;
+d0_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n5 -> d0_0 [label="Campos\nobrigatórios\npreenchidos?", fontcolor="#5a4800"];
+e0_0 [label="MSGE-96 /\nMSGE-97", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_0 -> e0_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_0; e0_0;}
+e0_0 -> n5 [color="#2b4a7a", style=dashed, constraint=false];
+d0_1 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d0_0 -> d0_1 [label="sim → CPF válido e não\ncadastrado?", fontcolor="#5a4800"];
+e0_1 [label="MSGE-27 /\nMSGE-76", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_1 -> e0_1 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_1; e0_1;}
+e0_1 -> n5 [color="#2b4a7a", style=dashed, constraint=false];
+d0_2 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d0_1 -> d0_2 [label="sim → Com acesso: e-mail\ninformado e novo?", fontcolor="#5a4800"];
+e0_2 [label="MSGE-77 /\nMSGE-19", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_2 -> e0_2 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_2; e0_2;}
+e0_2 -> n5 [color="#2b4a7a", style=dashed, constraint=false];
+d0_3 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d0_2 -> d0_3 [label="sim → Somente permissões\ndelegáveis?", fontcolor="#5a4800"];
+e0_3 [label="MSGE-84", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_3 -> e0_3 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_3; e0_3;}
+e0_3 -> n5 [color="#2b4a7a", style=dashed, constraint=false];
+n6 [label="Grava o funcionário;\nsem acesso, abre a\ntela dele; com\nacesso, gera o\nconvite e mostra\nMSGS-22 (ou MSGS-23)", fillcolor="#e6f2e6", color="#2f5d3a"];
+d0_3 -> n6 [label=" sim"];
+n6 -> merge;
+n7 [label="Clica em “Abrir” e\ndepois em “Editar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n7 [label="Editar" fontcolor="#8a6d00"];
+n8 [label="Mostra os campos\npreenchidos", fillcolor="#e6f2e6", color="#2f5d3a"];
+n7 -> n8;
+n9 [label="Altera e clica em\n“Salvar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+n8 -> n9;
+d1_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n9 -> d1_0 [label="Dados válidos?", fontcolor="#5a4800"];
+e1_0 [label="MSGE-96 /\nMSGE-27 /\nMSGE-76", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d1_0 -> e1_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d1_0; e1_0;}
+e1_0 -> n9 [color="#2b4a7a", style=dashed, constraint=false];
+n10 [label="Grava e mostra\nMSGS-09", fillcolor="#e6f2e6", color="#2f5d3a"];
+d1_0 -> n10 [label=" sim"];
+n10 -> merge;
+n11 [label="Marca ou desmarca as\npermissões e clica\nem “Salvar\npermissões”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n11 [label="Permissões" fontcolor="#8a6d00"];
+d2_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n11 -> d2_0 [label="Houve alteração e\nas permissões são\ndelegáveis?", fontcolor="#5a4800"];
+e2_0 [label="MSGE-05 /\nMSGE-84", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d2_0 -> e2_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d2_0; e2_0;}
+e2_0 -> n11 [color="#2b4a7a", style=dashed, constraint=false];
+n12 [label="Grava, notifica\n(MSGI-15) e mostra\nMSGS-19", fillcolor="#e6f2e6", color="#2f5d3a"];
+d2_0 -> n12 [label=" sim"];
+n12 -> merge;
+n13 [label="Clica em “Conceder\nacesso” ou “Revogar\nacesso”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n13 [label="Acesso" fontcolor="#8a6d00"];
+n14 [label="Mostra a confirmação\nMSGC-15 ou MSGC-14", fillcolor="#e6f2e6", color="#2f5d3a"];
+n13 -> n14;
+n15 [label="Informa o e-mail (ou\no motivo) e confirma", fillcolor="#e3ecf8", color="#2b4a7a"];
+n14 -> n15;
+d3_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n15 -> d3_0 [label="Não é o próprio\nacesso e o e-mail\né novo?", fontcolor="#5a4800"];
+e3_0 [label="MSGE-79 /\nMSGE-19", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d3_0 -> e3_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d3_0; e3_0;}
+e3_0 -> n15 [color="#2b4a7a", style=dashed, constraint=false];
+n16 [label="Concede (gera\nconvite) ou revoga\n(encerra sessões) e\nmostra MSGS-17", fillcolor="#e6f2e6", color="#2f5d3a"];
+d3_0 -> n16 [label=" sim"];
+n16 -> merge;
+n17 [label="Clica em “Inativar”\nou “Reativar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n17 [label="Inativar ou\nreativar" fontcolor="#8a6d00"];
+n18 [label="Mostra a confirmação\nMSGC-13", fillcolor="#e6f2e6", color="#2f5d3a"];
+n17 -> n18;
+n19 [label="Informa motivo e\ndata e confirma", fillcolor="#e3ecf8", color="#2b4a7a"];
+n18 -> n19;
+d4_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n19 -> d4_0 [label="Não é o próprio\ncadastro?", fontcolor="#5a4800"];
+e4_0 [label="MSGE-79", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d4_0 -> e4_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d4_0; e4_0;}
+e4_0 -> n19 [color="#2b4a7a", style=dashed, constraint=false];
+n20 [label="Altera a situação,\nencerra o acesso e\nmostra MSGS-16", fillcolor="#e6f2e6", color="#2f5d3a"];
+d4_0 -> n20 [label=" sim"];
+n20 -> merge;
+merge -> fim;
+}

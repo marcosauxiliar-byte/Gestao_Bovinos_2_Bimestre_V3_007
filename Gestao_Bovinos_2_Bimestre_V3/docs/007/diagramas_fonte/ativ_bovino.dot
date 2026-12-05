@@ -1,0 +1,116 @@
+digraph A {
+graph [rankdir=TB, nodesep=0.15, ranksep=0.25, forcelabels=true, fontname="Helvetica", pad=0.25, newrank=true];
+node [fontname="Helvetica", fontsize=17, shape=box, style="rounded,filled"];
+edge [color="#333333", fontname="Helvetica", fontsize=15, arrowsize=0.7];
+ini [shape=circle, style=filled, fillcolor=black, label="", width=0.25];
+fim [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.18];
+n1 [label="Seleciona a opção\n“Bovinos” no menu", fillcolor="#e3ecf8", color="#2b4a7a"];
+ini -> n1;
+n2 [label="Mostra a tela de\npesquisa de bovinos", fillcolor="#e6f2e6", color="#2f5d3a"];
+n1 -> n2;
+op [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.35, height=0.35];
+n2 -> op [label="Qual opção o\nator escolheu?", fontcolor="#5a4800"];
+merge [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.4, height=0.4];
+n3 [label="Clica em “+ Novo\nbovino”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n3 [label="Cadastrar" fontcolor="#8a6d00"];
+n4 [label="Mostra o formulário\ncom os campos em\nbranco", fillcolor="#e6f2e6", color="#2f5d3a"];
+n3 -> n4;
+n5 [label="Preenche os campos e\nclica em “Salvar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+n4 -> n5;
+d0_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n5 -> d0_0 [label="Campos\nobrigatórios\npreenchidos?", fontcolor="#5a4800"];
+e0_0 [label="MSGE-96 /\nMSGE-97", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_0 -> e0_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_0; e0_0;}
+e0_0 -> n5 [color="#2b4a7a", style=dashed, constraint=false];
+d0_1 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d0_0 -> d0_1 [label="sim → Data de nascimento\naté hoje?", fontcolor="#5a4800"];
+e0_1 [label="MSGE-98 (tela)\nou MSGE-03", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_1 -> e0_1 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_1; e0_1;}
+e0_1 -> n5 [color="#2b4a7a", style=dashed, constraint=false];
+d0_2 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d0_1 -> d0_2 [label="sim → Identificação\nainda não\ncadastrada?", fontcolor="#5a4800"];
+e0_2 [label="MSGE-35", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d0_2 -> e0_2 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d0_2; e0_2;}
+e0_2 -> n5 [color="#2b4a7a", style=dashed, constraint=false];
+n6 [label="Grava o bovino sem\npasto, mostra\nMSGS-01 e abre a\nficha", fillcolor="#e6f2e6", color="#2f5d3a"];
+d0_2 -> n6 [label=" sim"];
+n6 -> merge;
+n7 [label="Informa a pesquisa\nou os filtros e\nclica em “Pesquisar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n7 [label="Pesquisar" fontcolor="#8a6d00"];
+d1_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n7 -> d1_0 [label="Encontrou bovinos?", fontcolor="#5a4800"];
+e1_0 [label="MSGE-12", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d1_0 -> e1_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d1_0; e1_0;}
+e1_0 -> n7 [color="#2b4a7a", style=dashed, constraint=false];
+n8 [label="Lista os bovinos com\npaginação", fillcolor="#e6f2e6", color="#2f5d3a"];
+d1_0 -> n8 [label=" sim"];
+n8 -> merge;
+n9 [label="Abre a ficha e clica\nem “Editar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n9 [label="Editar" fontcolor="#8a6d00"];
+n10 [label="Mostra os campos\npreenchidos", fillcolor="#e6f2e6", color="#2f5d3a"];
+n9 -> n10;
+n11 [label="Altera os dados e\nclica em “Salvar\nalterações”", fillcolor="#e3ecf8", color="#2b4a7a"];
+n10 -> n11;
+d2_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n11 -> d2_0 [label="Campos\nobrigatórios\npreenchidos?", fontcolor="#5a4800"];
+e2_0 [label="MSGE-96", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d2_0 -> e2_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d2_0; e2_0;}
+e2_0 -> n11 [color="#2b4a7a", style=dashed, constraint=false];
+d2_1 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d2_0 -> d2_1 [label="sim → Cadastro ativo?", fontcolor="#5a4800"];
+e2_1 [label="MSGE-38", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d2_1 -> e2_1 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d2_1; e2_1;}
+e2_1 -> n11 [color="#2b4a7a", style=dashed, constraint=false];
+n12 [label="Grava e mostra\nMSGS-02", fillcolor="#e6f2e6", color="#2f5d3a"];
+d2_1 -> n12 [label=" sim"];
+n12 -> merge;
+n13 [label="Clica em “Registrar\nvenda” ou “Registrar\nmorte”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n13 [label="Venda ou morte" fontcolor="#8a6d00"];
+n14 [label="Mostra a confirmação\nMSGC-01 com data e\nmotivo", fillcolor="#e6f2e6", color="#2f5d3a"];
+n13 -> n14;
+n15 [label="Informa data e\nmotivo e confirma", fillcolor="#e3ecf8", color="#2b4a7a"];
+n14 -> n15;
+d3_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n15 -> d3_0 [label="Data e motivo\ninformados?", fontcolor="#5a4800"];
+e3_0 [label="MSGE-96", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d3_0 -> e3_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d3_0; e3_0;}
+e3_0 -> n15 [color="#2b4a7a", style=dashed, constraint=false];
+d3_1 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d3_0 -> d3_1 [label="sim → Animal ainda sem\nbaixa?", fontcolor="#5a4800"];
+e3_1 [label="MSGE-40", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d3_1 -> e3_1 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d3_1; e3_1;}
+e3_1 -> n15 [color="#2b4a7a", style=dashed, constraint=false];
+d3_2 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+d3_1 -> d3_2 [label="sim → Data não anterior\nao nascimento?", fontcolor="#5a4800"];
+e3_2 [label="MSGE-41", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d3_2 -> e3_2 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d3_2; e3_2;}
+e3_2 -> n15 [color="#2b4a7a", style=dashed, constraint=false];
+n16 [label="Retira do pasto,\ncancela\nagendamentos, grava\ne mostra MSGS-03", fillcolor="#e6f2e6", color="#2f5d3a"];
+d3_2 -> n16 [label=" sim"];
+n16 -> merge;
+n17 [label="Clica em “Inativar\ncadastro” ou\n“Reativar”", fillcolor="#e3ecf8", color="#2b4a7a"];
+op -> n17 [label="Inativar ou\nreativar" fontcolor="#8a6d00"];
+n18 [label="Mostra a confirmação\nMSGC-02", fillcolor="#e6f2e6", color="#2f5d3a"];
+n17 -> n18;
+n19 [label="Informa o motivo e\nconfirma", fillcolor="#e3ecf8", color="#2b4a7a"];
+n18 -> n19;
+d4_0 [shape=diamond, style=filled, fillcolor="#fff6d5", color="#8a6d00", label="", width=0.3, height=0.3];
+n19 -> d4_0 [label="Motivo informado?", fontcolor="#5a4800"];
+e4_0 [label="MSGE-96", fillcolor="#fde8e8", color="#aa3333", fontsize=14];
+d4_0 -> e4_0 [label="não", color="#aa3333", fontcolor="#aa3333"];
+{rank=same; d4_0; e4_0;}
+e4_0 -> n19 [color="#2b4a7a", style=dashed, constraint=false];
+n20 [label="Altera a situação e\nmostra MSGS-04", fillcolor="#e6f2e6", color="#2f5d3a"];
+d4_0 -> n20 [label=" sim"];
+n20 -> merge;
+merge -> fim;
+}

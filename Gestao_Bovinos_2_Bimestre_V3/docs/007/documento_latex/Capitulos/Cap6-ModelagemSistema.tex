@@ -1,0 +1,566 @@
+\chapter{Modelagem do Sistema}
+
+\section{Diagrama de Casos de Uso}
+
+O ator Gerente herda todos os casos de uso do ator Funcionário (com acesso) e possui, além deles, os casos de uso exclusivos de administração. O funcionário com acesso executa cada caso de uso de acordo com as permissões individuais concedidas pelo gerente. O funcionário sem acesso não interage com o sistema.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Diagrama de Casos de Uso.}
+    \includegraphics[width=0.95\textwidth,height=0.75\textheight,keepaspectratio]{img/casosDeUso.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:casosuso}
+\end{figure}
+
+\clearpage
+\section{Regras de Negócio}
+
+\subsection{Gerenciar Bovinos}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  Ao clicar na opção ``Salvar'', deve ser validado se os campos obrigatórios foram preenchidos e estão válidos. \\ \hline
+         \textbf{RN-02}  &  A identificação (brinco) do bovino deve ser única na propriedade. \\ \hline
+         \textbf{RN-03}  &  A data de nascimento não pode ser posterior à data atual. \\ \hline
+         \textbf{RN-04}  &  Todo bovino recém-cadastrado fica ativo, vivo, sem pasto e pendente de alocação; o pasto não é informado no cadastro. \\ \hline
+         \textbf{RN-05}  &  O pasto do bovino só pode ser alterado pelo módulo de movimentação. \\ \hline
+         \textbf{RN-06}  &  O sistema deve permitir editar marca, sexo, raça, data de nascimento e peso de bovino ativo. \\ \hline
+         \textbf{RN-07}  &  Venda e morte exigem permissões específicas, data não anterior ao nascimento e motivo; o animal sai do pasto e seus agendamentos pendentes são cancelados. \\ \hline
+         \textbf{RN-08}  &  A venda, a morte e a identificação só podem ser corrigidas por retificação do gerente, com motivo de no mínimo 10 caracteres. \\ \hline
+         \textbf{RN-09}  &  O sistema não exclui bovinos: o cadastro pode ser inativado e reativado. \\ \hline
+         \textbf{RN-10}  &  A lista de bovinos só é exibida após pesquisa ou filtro. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Bovinos.}
+\end{longtable}
+
+\subsection{Gerenciar Manejo}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  Ao clicar em ``Registrar manejo'', deve ser validado se os campos obrigatórios foram preenchidos. \\ \hline
+         \textbf{RN-02}  &  O manejo é registrado para um único bovino ativo. \\ \hline
+         \textbf{RN-03}  &  A data do manejo não pode ser futura, anterior ao nascimento nem posterior à baixa do animal. \\ \hline
+         \textbf{RN-04}  &  Nas categorias Medicamento e Vermífugo, o produto deve estar ativo; havendo dose, a unidade é obrigatória. \\ \hline
+         \textbf{RN-05}  &  O registro não é excluído: pode ser anulado com motivo. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Manejo.}
+\end{longtable}
+
+\subsection{Gerenciar Pastos}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  Ao clicar em ``Salvar'', deve ser validado se os campos obrigatórios foram preenchidos e estão válidos. \\ \hline
+         \textbf{RN-02}  &  O nome do pasto deve ser único entre os pastos ativos. \\ \hline
+         \textbf{RN-03}  &  A capacidade deve ser de 1 a 100000 cabeças e não pode ser reduzida abaixo da ocupação atual. \\ \hline
+         \textbf{RN-04}  &  Pasto com animais alocados não pode ser inativado. \\ \hline
+         \textbf{RN-05}  &  Pasto inativo não recebe animais. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Pastos.}
+\end{longtable}
+
+\subsection{Movimentar Bovinos}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  Deve ser selecionado ao menos um bovino, e informados pasto de destino, data e motivo. \\ \hline
+         \textbf{RN-02}  &  A primeira alocação e as transferências ocorrem somente por este módulo; a primeira alocação não possui pasto de origem. \\ \hline
+         \textbf{RN-03}  &  Somente bovinos ativos e vivos podem ser movimentados, e não podem já estar no pasto de destino. \\ \hline
+         \textbf{RN-04}  &  A data da movimentação não pode ser futura nem anterior ao nascimento do animal. \\ \hline
+         \textbf{RN-05}  &  A capacidade do pasto de destino não pode ser excedida. \\ \hline
+         \textbf{RN-06}  &  A movimentação coletiva é atômica: se um animal não puder ser movimentado, nenhum é movimentado. \\ \hline
+         \textbf{RN-07}  &  Somente a última movimentação de um animal pode ser estornada, uma única vez. \\ \hline
+    \caption{Regras de negócio -- Movimentar Bovinos.}
+\end{longtable}
+
+\subsection{Gerenciar Vacinações}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  O tipo de vacina deve ter nome único entre os ativos; a idade mínima não pode ser maior que a máxima; vacina de dose única não possui reforço. \\ \hline
+         \textbf{RN-02}  &  Deve ser selecionado ao menos um bovino e uma vacina ativa. \\ \hline
+         \textbf{RN-03}  &  A data de aplicação não pode ser futura; a data prevista do agendamento não pode ser passada. \\ \hline
+         \textbf{RN-04}  &  A vacina respeita o sexo indicado e a faixa de idade do animal na data. \\ \hline
+         \textbf{RN-05}  &  Vacina de dose única não pode ser aplicada duas vezes no mesmo animal, e o intervalo mínimo entre doses deve ser respeitado. \\ \hline
+         \textbf{RN-06}  &  Não pode haver aplicação duplicada na mesma data nem dois agendamentos pendentes da mesma vacina para o mesmo animal. \\ \hline
+         \textbf{RN-07}  &  Somente bovinos ativos e vivos podem ser vacinados. \\ \hline
+         \textbf{RN-08}  &  A aplicação baixa o agendamento pendente da mesma vacina; agendamentos podem ser cancelados e aplicações anuladas, sempre com motivo. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Vacinações.}
+\end{longtable}
+
+\subsection{Gerenciar Medicamentos}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  Ao clicar em ``Salvar'', deve ser validado se o nome comercial foi preenchido. \\ \hline
+         \textbf{RN-02}  &  O nome deve ser único entre os medicamentos ativos. \\ \hline
+         \textbf{RN-03}  &  As carências de carne e de leite devem estar entre 0 e 3650 dias. \\ \hline
+         \textbf{RN-04}  &  O medicamento não é excluído: pode ser inativado e reativado, preservando o histórico. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Medicamentos.}
+\end{longtable}
+
+\subsection{Gerenciar Funcionários e Permissões}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  Ao clicar em ``Cadastrar funcionário'', deve ser validado se os campos obrigatórios foram preenchidos e estão válidos. \\ \hline
+         \textbf{RN-02}  &  O CPF, quando informado, deve ser válido e único na propriedade. \\ \hline
+         \textbf{RN-03}  &  O funcionário pode ser cadastrado sem acesso ao sistema, sem e-mail e sem senha. \\ \hline
+         \textbf{RN-04}  &  Para conceder acesso é obrigatório um e-mail ainda não cadastrado; o sistema gera um convite de uso único, válido por 48 horas. \\ \hline
+         \textbf{RN-05}  &  Sem SMTP configurado, o código do convite é exibido ao gerente para entrega manual. \\ \hline
+         \textbf{RN-06}  &  Somente o gerente cadastra funcionários, concede ou revoga acesso e configura permissões; permissões exclusivas do gerente não podem ser delegadas. \\ \hline
+         \textbf{RN-07}  &  A revogação do acesso e a inativação do funcionário encerram as sessões ativas dele. \\ \hline
+         \textbf{RN-08}  &  O gerente não pode inativar o próprio cadastro nem revogar o próprio acesso; a propriedade precisa de ao menos um gerente ativo. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Funcionários e Permissões.}
+\end{longtable}
+
+\subsection{Gerenciar Atividades}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  A atividade exige descrição e responsável ativo; o prazo, quando informado, não pode ser passado. \\ \hline
+         \textbf{RN-02}  &  Funcionários sem acesso podem ser responsáveis ou executores; o executor é distinguido do usuário que registra. \\ \hline
+         \textbf{RN-03}  &  A atividade realizada exige executor e data de execução não futura. \\ \hline
+         \textbf{RN-04}  &  Somente o responsável ou quem distribui atividades pode concluí-la; somente atividades pendentes podem ser concluídas ou canceladas. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Atividades.}
+\end{longtable}
+
+\subsection{Gerenciar Autenticação e Configurações}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  O acesso exige e-mail e senha válidos; após 5 falhas por e-mail ou 30 por IP em 15 minutos, o login é bloqueado temporariamente. \\ \hline
+         \textbf{RN-02}  &  A senha deve ter de 8 a 128 caracteres e a confirmação deve coincidir. \\ \hline
+         \textbf{RN-03}  &  A alteração de senha exige a senha atual correta e encerra as outras sessões. \\ \hline
+         \textbf{RN-04}  &  Somente o gerente altera o nome da propriedade. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Autenticação e Configurações.}
+\end{longtable}
+
+\subsection{Gerenciar Notificações}
+
+\begin{longtable}{|l|p{13cm}|} \hline
+         \cellcolor{gray!72}\textbf{ID}  &  \cellcolor{gray!72}\textbf{Descrição da regra} \\ \hline
+         \textbf{RN-01}  &  As notificações respeitam as permissões do usuário e a propriedade. \\ \hline
+         \textbf{RN-02}  &  Os prazos consideram o horário de Brasília. \\ \hline
+         \textbf{RN-03}  &  A leitura é registrada por usuário e não resolve a pendência; a pendência corrigida é marcada como resolvida automaticamente. \\ \hline
+         \textbf{RN-04}  &  Pendências abertas não são duplicadas. \\ \hline
+    \caption{Regras de negócio -- Gerenciar Notificações.}
+\end{longtable}
+
+\clearpage
+\section{Documentação de Casos de Uso}
+
+Foram documentados os quatro casos de uso centrais do sistema. As ações do ator e do sistema retratam o que acontece na tela, e cada fluxo alternativo indica a mensagem exibida (Seção \ref{sec:mensagens}).
+
+\subsection{Documentação do Caso de Uso Gerenciar Bovinos}
+
+\begin{longtable}{|p{7cm}|p{7cm}|} \hline
+         \rowcolor{gray!72}
+         Nome do Caso de Uso  &  UC-01 Gerenciar Bovinos \\ \hline
+         Caso de Uso Geral    &  --- \\ \hline
+         Ator Principal       &  Gerente ou funcionário com permissão \\ \hline
+         Resumo               &  Neste caso de uso o ator pesquisa, cadastra, edita, registra venda ou morte, inativa e reativa bovinos. \\ \hline
+         Pré-condições        &  $\bullet$ O ator deve estar autenticado. \newline $\bullet$ O ator deve possuir a permissão de cada operação (bovinos.cadastrar, bovinos.editar, bovinos.venda, bovinos.morte, bovinos.inativar, bovinos.reativar). \\ \hline
+         Pós-condições        &  $\bullet$ O bovino cadastrado fica ativo, vivo e pendente de alocação. \newline $\bullet$ Toda operação válida é registrada no histórico do bovino. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 1 -- Cadastrar bovino}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator seleciona a opção ``Bovinos'' no menu. & 2. O sistema mostra a tela de pesquisa de bovinos. \\ \hline
+         3. O ator clica no botão ``+ Novo bovino''. & 4. O sistema mostra a tela de cadastro de bovino com os campos em branco. \\ \hline
+         5. O ator preenche identificação, marca, sexo, raça, data de nascimento e peso e clica no botão ``Salvar''. & 6. O sistema valida os campos, grava o bovino sem pasto, mostra a mensagem MSGS-01 e abre a ficha do bovino. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 1 -- Campos obrigatórios não preenchidos}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator não preenche um ou mais campos obrigatórios e clica no botão ``Salvar''. & 2. O sistema valida os campos, não grava o cadastro e mostra a mensagem MSGE-96 (ou MSGE-97 para lista) no campo não preenchido. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 2 do Fluxo Principal 1 -- Data de nascimento futura}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator informa uma data de nascimento posterior à data atual e clica no botão ``Salvar''. & 2. O sistema não envia o formulário e mostra a mensagem MSGE-98 junto ao campo; se a data chegar ao servidor, recusa com a mensagem MSGE-03. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 3 do Fluxo Principal 1 -- Identificação já cadastrada}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator informa uma identificação já existente na propriedade e clica no botão ``Salvar''. & 2. O sistema verifica a identificação, não grava o cadastro e mostra a mensagem MSGE-35. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 2 -- Pesquisar bovinos}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator informa identificação, marca ou raça e/ou escolhe os filtros e clica no botão ``Pesquisar''. & 2. O sistema lista os bovinos encontrados, com paginação. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 2 -- Nenhum bovino encontrado}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator pesquisa um termo sem correspondência. & 2. O sistema mostra a mensagem MSGE-12. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 3 -- Editar bovino}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator clica em ``Ficha'' do bovino desejado. & 2. O sistema mostra a ficha individual do bovino. \\ \hline
+         3. O ator clica no botão ``Editar''. & 4. O sistema mostra os campos cadastrais preenchidos para alteração. \\ \hline
+         5. O ator altera os dados e clica no botão ``Salvar alterações''. & 6. O sistema valida os campos, grava as alterações e mostra a mensagem MSGS-02. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 3 -- Dados inválidos ou cadastro inativo}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator deixa campo obrigatório em branco, informa data futura ou tenta editar bovino inativo. & 2. O sistema não grava e mostra a mensagem MSGE-96, MSGE-03 ou MSGE-38. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 4 -- Registrar venda ou morte}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. Na ficha, o ator clica em ``Registrar venda'' ou ``Registrar morte''. & 2. O sistema mostra a confirmação MSGC-01 com os campos data e motivo. \\ \hline
+         3. O ator informa data e motivo e clica em ``Confirmar venda'' ou ``Confirmar morte''. & 4. O sistema retira o animal do pasto, cancela os agendamentos pendentes, grava a baixa e mostra a mensagem MSGS-03. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 4 -- Baixa inválida}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator informa data anterior ao nascimento ou o bovino já possui baixa. & 2. O sistema não grava e mostra a mensagem MSGE-41 ou MSGE-40. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 5 -- Inativar e reativar bovino}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. Na ficha, o ator clica em ``Inativar cadastro''. & 2. O sistema mostra a confirmação MSGC-02 com o campo motivo. \\ \hline
+         3. O ator informa o motivo e clica em ``Inativar''. & 4. O sistema inativa o cadastro e mostra a mensagem MSGS-04. \\ \hline
+         5. Em um bovino inativo, o ator clica em ``Reativar''. & 6. O sistema reativa o cadastro e mostra a mensagem MSGS-04. \\ \hline
+    \caption{Documentação do Caso de Uso UC-01 Gerenciar Bovinos.}
+\end{longtable}
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Atividades -- Gerenciar Bovinos.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/ativ_bovino.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:ativbovino}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Sequência -- Cadastrar bovino.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/seq_bovino.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:seqbovino}
+\end{figure}
+\clearpage
+\subsection{Documentação do Caso de Uso Movimentar Bovinos}
+
+\begin{longtable}{|p{7cm}|p{7cm}|} \hline
+         \rowcolor{gray!72}
+         Nome do Caso de Uso  &  UC-04 Movimentar Bovinos \\ \hline
+         Caso de Uso Geral    &  --- \\ \hline
+         Ator Principal       &  Gerente ou funcionário com permissão \\ \hline
+         Resumo               &  Neste caso de uso o ator aloca ou transfere um ou mais bovinos para um pasto e estorna a última movimentação de um animal. \\ \hline
+         Pré-condições        &  $\bullet$ O ator deve estar autenticado e possuir a permissão movimentacoes.registrar (ou movimentacoes.estornar, para o estorno). \newline $\bullet$ Deve existir ao menos um pasto ativo. \\ \hline
+         Pós-condições        &  $\bullet$ O pasto dos bovinos é atualizado e a movimentação fica registrada com origem, destino, data, motivo e responsável. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 1 -- Alocar ou transferir bovinos}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator seleciona a opção ``Movimentação de pastos'' no menu. & 2. O sistema mostra a tela de movimentação com a lista de bovinos oculta. \\ \hline
+         3. O ator informa a pesquisa ou o filtro e clica no botão ``Pesquisar''. & 4. O sistema lista os bovinos encontrados. \\ \hline
+         5. O ator marca os bovinos, escolhe o pasto de destino, informa data e motivo e clica no botão ``Movimentar N bovino(s)''. & 6. O sistema valida os animais e a capacidade, grava a movimentação de todo o lote, atualiza o pasto dos bovinos e mostra a mensagem MSGS-10. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 1 -- Campos obrigatórios não preenchidos}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator não seleciona bovino ou não informa destino ou motivo e clica em ``Movimentar''. & 2. O sistema não grava e mostra a mensagem MSGE-04 ou MSGE-96. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 2 do Fluxo Principal 1 -- Capacidade insuficiente}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator seleciona mais animais do que as vagas do pasto de destino. & 2. O sistema mostra a mensagem MSGE-99 e desabilita o botão ``Movimentar''; se a operação chegar ao servidor, recusa com a mensagem MSGE-48 e não movimenta nenhum animal. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 3 do Fluxo Principal 1 -- Animal ou destino inválido}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator escolhe um pasto inativo, um animal já no destino, um animal inativo, vendido ou morto, ou data anterior ao nascimento. & 2. O sistema não grava e mostra a mensagem MSGE-50, MSGE-49, MSGE-51 ou MSGE-52. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 2 -- Estornar movimentação}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. No histórico de movimentações, o ator clica em ``Estornar''. & 2. O sistema mostra a confirmação MSGC-06 com o campo motivo. \\ \hline
+         3. O ator informa o motivo e clica em ``Estornar''. & 4. O sistema devolve o animal à posição anterior, registra o estorno e marca a movimentação como ``Estornada'' na lista. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 2 -- Estorno não permitido}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator tenta estornar uma movimentação que não é a última do animal ou já estornada. & 2. O sistema não grava e mostra a mensagem MSGE-53 ou MSGE-54. \\ \hline
+    \caption{Documentação do Caso de Uso UC-04 Movimentar Bovinos.}
+\end{longtable}
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Atividades -- Movimentar Bovinos.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/ativ_movimentacao.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:ativmov}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Sequência -- Alocar ou transferir bovinos.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/seq_movimentacao.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:seqmov}
+\end{figure}
+\clearpage
+\subsection{Documentação do Caso de Uso Gerenciar Vacinações}
+
+\begin{longtable}{|p{7cm}|p{7cm}|} \hline
+         \rowcolor{gray!72}
+         Nome do Caso de Uso  &  UC-05 Gerenciar Vacinações \\ \hline
+         Caso de Uso Geral    &  --- \\ \hline
+         Ator Principal       &  Gerente ou funcionário com permissão \\ \hline
+         Resumo               &  Neste caso de uso o ator registra aplicações e agendamentos de vacina, individuais ou coletivos, aplica ou cancela agendamentos e anula aplicações. \\ \hline
+         Pré-condições        &  $\bullet$ O ator deve estar autenticado e possuir as permissões de vacinação. \newline $\bullet$ Deve existir ao menos um tipo de vacina ativo. \\ \hline
+         Pós-condições        &  $\bullet$ As aplicações e os agendamentos ficam registrados no histórico dos bovinos e as pendências são atualizadas. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 1 -- Registrar aplicação}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator seleciona a opção ``Vacinações'' no menu. & 2. O sistema mostra a aba ``Vacinar / agendar'' com os campos em branco. \\ \hline
+         3. O ator escolhe ``Aplicação direta'', pesquisa e marca os bovinos. & 4. O sistema lista os bovinos e mostra a quantidade selecionada. \\ \hline
+         5. O ator escolhe a vacina, informa data de aplicação, dose e lote e clica no botão ``Registrar aplicação (N)''. & 6. O sistema valida as regras da vacina para cada animal, grava as aplicações, baixa os agendamentos pendentes da mesma vacina e mostra a mensagem MSGS-11. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 1 -- Campos obrigatórios não preenchidos}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator não seleciona bovino, vacina ou data e clica em ``Registrar aplicação''. & 2. O sistema não grava e mostra a mensagem MSGE-04, MSGE-96 ou MSGE-97. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 2 do Fluxo Principal 1 -- Animal inapto para a vacina}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator seleciona animal de sexo ou idade incompatível, inativo, vendido ou morto. & 2. O sistema não grava e mostra a mensagem MSGE-61, MSGE-62, MSGE-63 ou MSGE-68. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 3 do Fluxo Principal 1 -- Dose não permitida}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator registra segunda dose de vacina de dose única, dose antes do intervalo mínimo ou aplicação já registrada na data. & 2. O sistema não grava e mostra a mensagem MSGE-64, MSGE-65 ou MSGE-66. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 2 -- Agendar vacinação}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator escolhe ``Agendar para uma data futura'', marca os bovinos, escolhe a vacina e a data prevista e clica no botão ``Agendar (N)''. & 2. O sistema valida as regras, grava os agendamentos pendentes e mostra a mensagem MSGS-11. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 2 -- Agendamento repetido}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O ator agenda uma vacina que o animal já possui pendente. & 2. O sistema não grava e mostra a mensagem MSGE-67. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 3 -- Aplicar ou cancelar agendamento}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. Na aba ``Pendentes'', o ator clica em ``Aplicar'' no agendamento desejado. & 2. O sistema mostra a confirmação MSGC-07 com data, dose e lote. \\ \hline
+         3. O ator informa os dados e clica em ``Registrar aplicação''. & 4. O sistema grava a aplicação e mostra a mensagem MSGS-12. \\ \hline
+         5. Ou o ator clica em ``Cancelar'', informa o motivo e confirma. & 6. O sistema cancela o agendamento e mostra a mensagem MSGS-12. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 4 -- Anular aplicação}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. Na aba ``Vacinados'', o ator clica em ``Anular'' na aplicação desejada. & 2. O sistema mostra a confirmação MSGC-09 com o campo motivo. \\ \hline
+         3. O ator informa o motivo e clica em ``Anular''. & 4. O sistema anula a aplicação e mostra a mensagem MSGS-12. \\ \hline
+    \caption{Documentação do Caso de Uso UC-05 Gerenciar Vacinações.}
+\end{longtable}
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Atividades -- Gerenciar Vacinações.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/ativ_vacinacao.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:ativvac}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Sequência -- Registrar aplicação de vacina.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/seq_vacinacao.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:seqvac}
+\end{figure}
+\clearpage
+\subsection{Documentação do Caso de Uso Gerenciar Funcionários e Permissões}
+
+\begin{longtable}{|p{7cm}|p{7cm}|} \hline
+         \rowcolor{gray!72}
+         Nome do Caso de Uso  &  UC-07 Gerenciar Funcionários e Permissões \\ \hline
+         Caso de Uso Geral    &  --- \\ \hline
+         Ator Principal       &  Gerente \\ \hline
+         Resumo               &  Neste caso de uso o gerente cadastra, edita, inativa e reativa funcionários, concede e revoga o acesso ao sistema e configura as permissões individuais. \\ \hline
+         Pré-condições        &  $\bullet$ O gerente deve estar autenticado. \\ \hline
+         Pós-condições        &  $\bullet$ O funcionário fica cadastrado; com acesso, é gerado um convite para que ele crie a senha. \newline $\bullet$ As alterações de acesso e permissões têm efeito imediato. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 1 -- Cadastrar funcionário}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O gerente seleciona a opção ``Funcionários'' no menu. & 2. O sistema mostra a lista da equipe. \\ \hline
+         3. O gerente clica no botão ``+ Novo funcionário''. & 4. O sistema mostra a tela de cadastro de funcionário com os campos em branco. \\ \hline
+         5. O gerente preenche os dados, escolhe o acesso ao sistema (informando e-mail e permissões, se ``Sim'') e clica no botão ``Cadastrar funcionário''. & 6. O sistema valida os dados e grava o funcionário. Sem acesso, abre a tela do funcionário cadastrado; com acesso, grava as permissões, gera o convite e mostra a tela ``Funcionário cadastrado'' com a mensagem MSGS-22 (código para entrega manual) ou MSGS-23 (e-mail enviado). \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 1 -- Campos obrigatórios não preenchidos}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O gerente não preenche um ou mais campos obrigatórios e clica em ``Cadastrar funcionário''. & 2. O sistema não grava e mostra a mensagem MSGE-96 ou MSGE-97 no campo. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 2 do Fluxo Principal 1 -- CPF ou e-mail inválido}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O gerente informa CPF inválido ou já cadastrado, ou escolhe acesso sem e-mail ou com e-mail já cadastrado. & 2. O sistema não grava e mostra a mensagem MSGE-27, MSGE-76, MSGE-77 ou MSGE-19. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 2 -- Editar funcionário}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. Na lista da equipe, o gerente clica em ``Abrir'' no funcionário desejado. & 2. O sistema mostra a tela do funcionário com os dados preenchidos. \\ \hline
+         3. O gerente clica em ``Editar'', altera os dados e clica em ``Salvar''. & 4. O sistema valida, grava as alterações e mostra a mensagem MSGS-09. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 3 -- Configurar permissões}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. Na tela do funcionário, o gerente marca ou desmarca as permissões e clica em ``Salvar permissões''. & 2. O sistema grava as permissões, notifica o funcionário (MSGI-15) e mostra a mensagem MSGS-19. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 3 -- Permissão não delegável ou sem alteração}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O gerente tenta delegar permissão exclusiva ou salvar sem alteração. & 2. O sistema não grava e mostra a mensagem MSGE-84 ou MSGE-05. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 4 -- Conceder ou revogar acesso}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O gerente clica em ``Conceder acesso'' (ou ``Revogar acesso''). & 2. O sistema mostra a confirmação MSGC-15 (ou MSGC-14). \\ \hline
+         3. O gerente informa o e-mail (ou o motivo) e confirma. & 4. O sistema concede o acesso gerando convite (ou inativa a conta e encerra as sessões) e mostra a mensagem MSGS-17. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Principal 5 -- Inativar e reativar funcionário}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O gerente clica em ``Inativar''. & 2. O sistema mostra a confirmação MSGC-13 com motivo e data de encerramento. \\ \hline
+         3. O gerente informa os dados e clica em ``Inativar''. & 4. O sistema inativa o cadastro, encerra o acesso e mostra a mensagem MSGS-16. \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Fluxo Alternativo 1 do Fluxo Principal 5 -- Inativação não permitida}} \\ \hline
+         \textbf{Ações do Ator}        &  \textbf{Ações do Sistema} \\ \hline
+         1. O gerente tenta inativar o próprio cadastro. & 2. O sistema não grava e mostra a mensagem MSGE-79. \\ \hline
+    \caption{Documentação do Caso de Uso UC-07 Gerenciar Funcionários e Permissões.}
+\end{longtable}
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Atividades -- Gerenciar Funcionários e Permissões.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/ativ_funcionario.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:ativfunc}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Sequência -- Cadastrar funcionário.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/seq_funcionario.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:seqfunc}
+\end{figure}
+\clearpage
+\section{Diagrama de Classes} \label{sec:classes}
+
+O diagrama de classes representa todas as classes de domínio do sistema, com seus atributos, operações e relacionamentos; para caber na página com letra legível, foi dividido em três partes, e as classes que ligam as partes aparecem resumidas, com a indicação de que estão detalhadas em outra parte. Cada classe corresponde a uma tabela do modelo de dados, e suas operações são executadas pelos serviços do \textit{back-end}.
+
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Classes -- Parte 1: propriedade, acesso, equipe, atividades e notificações.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/classes1.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:classes}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Classes -- Parte 2: rebanho e pastos.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/classes2.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:classes2}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Classes -- Parte 3: sanidade.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/classes3.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:classes3}
+\end{figure}
+
+A Figura \ref{fig:arquitetura} apresenta a organização das classes da implementação em camadas: as rotas chamam os serviços, que aplicam as regras de negócio, validam os dados pelos esquemas e acessam o banco por meio dos repositórios.
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \caption{Diagrama de Classes da arquitetura em camadas.}
+    \includegraphics[width=23.5cm,height=13.8cm,keepaspectratio]{img/arquitetura.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:arquitetura}
+\end{figure}
+\end{landscape}
+
+\clearpage
+\section{Modelo de Dados}
+
+O modelo de dados representa as tabelas do banco relacional SQLite, com chaves primárias (PK), chaves estrangeiras (FK) e colunas. Por ser extenso, foi dividido em cinco partes. Todas as tabelas operacionais possuem a coluna \texttt{fazenda\_id}, que referencia a tabela \texttt{fazendas}, e colunas de auditoria (\texttt{criado\_por}, \texttt{atualizado\_por} e semelhantes), que referenciam \texttt{usuarios}; essas ligações foram omitidas das partes 3, 4 e 5 para facilitar a leitura.
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \caption{Modelo de Dados -- Parte 1: propriedade e acesso.}
+    \includegraphics[width=23.5cm,height=13.8cm,keepaspectratio]{img/dados1.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:dados1}
+\end{figure}
+\end{landscape}
+\begin{figure}[p]
+    \centering
+    \caption{Modelo de Dados -- Parte 2: equipe.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/dados2.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:dados2}
+\end{figure}
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \caption{Modelo de Dados -- Parte 3: rebanho e pastos.}
+    \includegraphics[width=23.5cm,height=13.8cm,keepaspectratio]{img/dados3.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:dados3}
+\end{figure}
+\end{landscape}
+\begin{figure}[p]
+    \centering
+    \caption{Modelo de Dados -- Parte 4: sanidade.}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{img/dados4.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:dados4}
+\end{figure}
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \caption{Modelo de Dados -- Parte 5: atividades, histórico e notificações.}
+    \includegraphics[width=23.5cm,height=13.8cm,keepaspectratio]{img/dados5.pdf}\\
+    {\footnotesize Fonte: \textit{Elaborado pelos autores (2026).}}
+    \label{fig:dados5}
+\end{figure}
+\end{landscape}
+
+\clearpage
+\subsection{Criação Física do Modelo de Dados}
+
+{\sloppy A criação física utiliza instruções SQL compatíveis com o SQLite. O arquivo \texttt{schema\_tabelas.sql} cria as 26 tabelas e os índices, e o arquivo \texttt{schema\_regras.sql} cria os \textit{triggers} das regras de negócio; ambos ficam na pasta \texttt{backend/v4} do projeto. A seguir, um trecho com a criação da tabela de bovinos e da regra que impede o vínculo com pasto no cadastro inicial; os scripts completos estão no repositório do projeto.\par}
+
+{\scriptsize
+\begin{verbatim}
+CREATE TABLE bovinos (
+  id                 TEXT PRIMARY KEY CHECK (length(id) BETWEEN 1 AND 64),
+  fazenda_id         TEXT NOT NULL REFERENCES fazendas(id),
+  identificacao      TEXT NOT NULL COLLATE NOCASE CHECK (length(trim(identificacao))
+  marca              TEXT,
+  sexo               TEXT CHECK (sexo IN ('Fêmea','Macho')),
+  raca               TEXT,
+  data_nascimento    TEXT CHECK (data_nascimento IS NULL OR date(data_nascimento) IS
+  peso_kg            REAL CHECK (peso_kg IS NULL OR peso_kg > 0),
+  pasto_id           TEXT,
+  condicao           TEXT NOT NULL DEFAULT 'VIVO' CHECK (condicao IN ('VIVO','VENDID
+  data_baixa         TEXT CHECK (data_baixa IS NULL OR date(data_baixa) IS data_baix
+  motivo_baixa       TEXT,
+  situacao_alocacao  TEXT GENERATED ALWAYS AS (
+                       CASE WHEN pasto_id IS NOT NULL THEN 'ALOCADO'
+                            WHEN ativo = 1 AND condicao = 'VIVO' THEN 'PENDENTE'
+                            ELSE 'NAO_SE_APLICA' END) VIRTUAL,
+  ativo              INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0,1)),
+  inativado_em       TEXT,
+  inativado_por      TEXT,
+  motivo_inativacao  TEXT,
+  fonte              TEXT NOT NULL DEFAULT 'SISTEMA' CHECK (fonte IN ('SISTEMA','MIG
+  criado_em          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  criado_por         TEXT,
+  atualizado_em      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  atualizado_por     TEXT,
+  UNIQUE (fazenda_id, id),
+  UNIQUE (fazenda_id, identificacao),
+  FOREIGN KEY (fazenda_id, pasto_id)       REFERENCES pastos(fazenda_id, id),
+  FOREIGN KEY (fazenda_id, inativado_por)  REFERENCES usuarios(fazenda_id, id),
+  FOREIGN KEY (fazenda_id, criado_por)     REFERENCES usuarios(fazenda_id, id),
+  FOREIGN KEY (fazenda_id, atualizado_por) REFERENCES usuarios(fazenda_id, id),
+  -- Só animal vivo e com cadastro ativo ocupa pasto.
+  CHECK (pasto_id IS NULL OR (ativo = 1 AND condicao = 'VIVO')),
+  -- Baixa (venda/morte) exige data, exceto registros legados sem essa informação.
+  CHECK ((condicao = 'VIVO' AND data_baixa IS NULL AND motivo_baixa IS NULL)
+      OR (condicao <> 'VIVO' AND (data_baixa IS NOT NULL OR fonte = 'MIGRACAO_V3')))
+  CHECK ((ativo = 1 AND inativado_em IS NULL)
+      OR (ativo = 0 AND inativado_em IS NOT NULL AND coalesce(length(trim(motivo_ina
+) STRICT;
+CREATE INDEX ix_bovinos_pasto    ON bovinos(fazenda_id, pasto_id) WHERE pasto_id IS 
+CREATE INDEX ix_bovinos_situacao ON bovinos(fazenda_id, ativo, condicao);
+
+CREATE TRIGGER tr_bovinos_cadastro_inicial BEFORE INSERT ON bovinos
+BEGIN
+  SELECT RAISE(ABORT, 'Regra de negócio: o bovino não pode ser vinculado a um pasto 
+   WHERE NEW.pasto_id IS NOT NULL;
+  SELECT RAISE(ABORT, 'Todo bovino novo deve ser cadastrado ativo e na condição VIVO
+   WHERE NEW.ativo <> 1 OR NEW.condicao <> 'VIVO';
+  SELECT RAISE(ABORT, 'Informe identificação, sexo, raça, nascimento, peso e usuário
+   WHERE NEW.sexo IS NULL OR NEW.raca IS NULL OR trim(NEW.raca) = '' OR NEW.data_nas
+      OR NEW.peso_kg IS NULL OR NEW.criado_por IS NULL;
+  SELECT RAISE(ABORT, 'A data de nascimento não pode ser posterior à data atual')
+   WHERE NEW.data_nascimento > date('now','-3 hours');
+END;
+\end{verbatim}
+}
+
+...
+
+\section{Ambiente de Desenvolvimento} \label{sec:ambiente}
+
+\begin{longtable}{|p{5cm}|p{9cm}|} \hline
+         \rowcolor{gray!72}
+         \textbf{Item}  &  \textbf{Descrição} \\ \hline
+         React          &  Biblioteca JavaScript para a construção das interfaces e componentes. \\ \hline
+         TypeScript     &  Linguagem do \textit{front-end}, com tipagem estática. \\ \hline
+         HTML5 e CSS3   &  Estruturação, estilização e responsividade das interfaces. \\ \hline
+         Vite           &  Ferramenta de desenvolvimento e geração dos arquivos de produção do \textit{front-end}. \\ \hline
+         React Router   &  Gerenciamento das rotas e da navegação da aplicação. \\ \hline
+         Node.js e npm  &  Execução das ferramentas e gerenciamento das dependências do \textit{front-end}. \\ \hline
+         Python         &  Linguagem do \textit{back-end}, orientada a objetos, sem dependências externas. \\ \hline
+         API REST e JSON &  Comunicação entre \textit{front-end} e \textit{back-end}. \\ \hline
+         SQLite         &  Sistema gerenciador de banco de dados relacional. \\ \hline
+         Unittest       &  Biblioteca do Python para os testes automatizados. \\ \hline
+         Docker         &  Empacotamento e execução padronizada da aplicação (prevista). \\ \hline
+         Visual Studio Code & Editor utilizado no desenvolvimento. \\ \hline
+         Git e GitHub   &  Controle de versão e hospedagem do repositório. \\ \hline
+         Draw.io e Graphviz & Elaboração dos diagramas. \\ \hline
+         Overleaf e \LaTeX{} & Elaboração da documentação acadêmica. \\ \hline
+         Gantts.app     &  Elaboração do cronograma. \\ \hline
+         Google Chrome  &  Visualização e validação das interfaces. \\ \hline
+    \caption{Tecnologias e ferramentas do ambiente de desenvolvimento.}
+    \label{tab:ambiente}
+\end{longtable}

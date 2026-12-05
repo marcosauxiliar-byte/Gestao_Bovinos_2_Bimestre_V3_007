@@ -1,0 +1,153 @@
+\chapter{Técnicas de Elicitação de Requisitos} \label{elicitacao_requisitos}
+
+Para a elicitação de requisitos deste projeto foram utilizadas as técnicas de entrevista, criação de cenários, análise documental e prototipação. A entrevista identificou as necessidades, dificuldades e expectativas relacionadas ao controle individual dos bovinos, à vacinação, ao manejo e à movimentação do rebanho.
+
+A criação de cenários representou situações reais de utilização do sistema, permitindo identificar funcionalidades, regras de negócio e restrições. A análise documental contemplou a revisão dos requisitos, dos cronogramas, dos protótipos e das orientações recebidas nas avaliações do projeto. A prototipação representou as interfaces e os fluxos de interação, auxiliando na melhoria da usabilidade.
+
+Os cenários de número 02 a 04 são simulações acadêmicas elaboradas pela equipe e não constituem registros de reuniões efetivamente realizadas com o cliente.
+
+\section{Atas de Reunião} \label{atas}
+
+\subsection{Ata de Reunião 01}
+
+\begin{longtable}{| l | l | l | l |}
+     \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!72}\textbf{SISTEMA DE GESTÃO DE BOVINOS}}  \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Ata de Reunião Nº 01}} \\ \hline
+         \cellcolor{gray!25}\textbf{Data:} & \multicolumn{3}{|l|}{30/08/2026} \\ \hline
+         \cellcolor{gray!25}\textbf{Hora Início:}    & 11h15    &    \cellcolor{gray!25}\textbf{Hora Término:}    &  12h30   \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Participantes:}} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Equipe Técnica:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cargo:}} \\ \hline
+         \multicolumn{2}{|l|}{Maria Eduarda de Oliveira Martins} & \multicolumn{2}{|l|}{Desenvolvedora} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cliente e/ou Usuário:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Papel desempenhando no sistema:}} \\ \hline
+         \multicolumn{2}{|l|}{Identificação preservada} & \multicolumn{2}{|l|}{Usuário interessado} \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Local da reunião:}} \\ \hline
+         \multicolumn{4}{|l|}{Reunião presencial.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Objetivo da reunião:}} \\
+         \multicolumn{2}{|l}{(X) Levantamento de Requisitos} & \multicolumn{2}{l|}{( ) Validação de Requisitos} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Descrição das atividades realizadas na reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Levantamento inicial das necessidades de gerenciamento e acompanhamento individual dos bovinos. A principal dificuldade identificada foi o controle das vacinações, especialmente saber quantos bovinos precisam ser vacinados em determinado período. A partir dessa necessidade foram consideradas as funcionalidades de cadastro dos animais, registro das vacinações realizadas e identificação dos animais com vacinação pendente.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Atividades a serem realizadas para a próxima reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Organizar as necessidades identificadas, elaborar os requisitos iniciais e desenvolver os primeiros protótipos das interfaces.}} \\ \hline
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{\textbf{Observações:} Registro inicial de levantamento de necessidades.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Data da próxima reunião:} Não registrada.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Assinatura:}} \\ \hline
+    \caption{Ata de Reunião 01.}
+    \label{tab:ata01}
+\end{longtable}
+\subsection{Ata de Reunião 02 (cenário simulado)}
+
+\begin{longtable}{| l | l | l | l |}
+     \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!72}\textbf{SISTEMA DE GESTÃO DE BOVINOS}}  \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Ata de Reunião Nº 02}} \\ \hline
+         \cellcolor{gray!25}\textbf{Data:} & \multicolumn{3}{|l|}{28/10/2026} \\ \hline
+         \cellcolor{gray!25}\textbf{Hora Início:}    & 09h00    &    \cellcolor{gray!25}\textbf{Hora Término:}    &  10h00   \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Participantes:}} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Equipe Técnica:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cargo:}} \\ \hline
+         \multicolumn{2}{|l|}{Maria Eduarda de Oliveira Martins} & \multicolumn{2}{|l|}{Desenvolvedora} \\ \hline
+         \multicolumn{2}{|l|}{Marcos Antônio dos Santos de Lima} & \multicolumn{2}{|l|}{Desenvolvedor} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cliente e/ou Usuário:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Papel desempenhando no sistema:}} \\ \hline
+         \multicolumn{2}{|l|}{Fazendeiro (simulado)} & \multicolumn{2}{|l|}{Gerente do sistema} \\ \hline
+         \multicolumn{2}{|l|}{Funcionário (simulado)} & \multicolumn{2}{|l|}{Usuário operacional} \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Local da reunião:}} \\ \hline
+         \multicolumn{4}{|l|}{Simulação acadêmica.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Objetivo da reunião:}} \\
+         \multicolumn{2}{|l}{(X) Levantamento de Requisitos} & \multicolumn{2}{l|}{( ) Validação de Requisitos} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Descrição das atividades realizadas na reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Revisão das necessidades do sistema considerando a continuidade do desenvolvimento e as orientações da primeira banca avaliadora: centralização das informações em banco de dados relacional, manutenção do histórico individual dos animais, autenticação, diferenciação entre os perfis de gerente e funcionário, gerenciamento de permissões e integração entre \textit{front-end} e \textit{back-end}. Requisitos considerados: RF-01, RF-07, RF-10, RNF-02, RNF-03 e RNF-05.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Atividades a serem realizadas para a próxima reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Revisar os requisitos funcionais e não funcionais, atualizar a documentação, identificar os \textit{stakeholders} e aprimorar os protótipos.}} \\ \hline
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{\textbf{Observações:} Cenário acadêmico simulado, sem validação formal do cliente.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Data da próxima reunião:} 18/11/2026.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Assinatura:}} \\ \hline
+    \caption{Ata de Reunião 02 (cenário simulado).}
+    \label{tab:ata02}
+\end{longtable}
+\subsection{Ata de Reunião 03 (cenário simulado)}
+
+\begin{longtable}{| l | l | l | l |}
+     \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!72}\textbf{SISTEMA DE GESTÃO DE BOVINOS}}  \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Ata de Reunião Nº 03}} \\ \hline
+         \cellcolor{gray!25}\textbf{Data:} & \multicolumn{3}{|l|}{18/11/2026} \\ \hline
+         \cellcolor{gray!25}\textbf{Hora Início:}    & 14h00    &    \cellcolor{gray!25}\textbf{Hora Término:}    &  15h15   \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Participantes:}} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Equipe Técnica:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cargo:}} \\ \hline
+         \multicolumn{2}{|l|}{Maria Eduarda de Oliveira Martins} & \multicolumn{2}{|l|}{Desenvolvedora} \\ \hline
+         \multicolumn{2}{|l|}{Marcos Antônio dos Santos de Lima} & \multicolumn{2}{|l|}{Desenvolvedor} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cliente e/ou Usuário:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Papel desempenhando no sistema:}} \\ \hline
+         \multicolumn{2}{|l|}{Fazendeiro (simulado)} & \multicolumn{2}{|l|}{Gerente do sistema} \\ \hline
+         \multicolumn{2}{|l|}{Funcionário (simulado)} & \multicolumn{2}{|l|}{Usuário operacional} \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Local da reunião:}} \\ \hline
+         \multicolumn{4}{|l|}{Simulação acadêmica.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Objetivo da reunião:}} \\
+         \multicolumn{2}{|l}{(X) Levantamento de Requisitos} & \multicolumn{2}{l|}{( ) Validação de Requisitos} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Descrição das atividades realizadas na reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Análise dos fluxos de cadastro dos bovinos, controle das pastagens, movimentação e procedimentos sanitários. Definiu-se que o bovino recém-cadastrado permanece sem pasto até a alocação pelo módulo de movimentação; que a movimentação permite seleção individual ou coletiva respeitando a capacidade do pasto de destino; e que o controle sanitário distingue os animais com vacinação pendente dos já vacinados. Requisitos considerados: RF-01 a RF-06, RNF-01 e RNF-02.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Atividades a serem realizadas para a próxima reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Detalhar as regras de negócio, revisar os fluxos de utilização, especificar os casos de uso e definir os campos obrigatórios.}} \\ \hline
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{\textbf{Observações:} Cenário acadêmico simulado.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Data da próxima reunião:} 01/12/2026.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Assinatura:}} \\ \hline
+    \caption{Ata de Reunião 03 (cenário simulado).}
+    \label{tab:ata03}
+\end{longtable}
+\subsection{Ata de Reunião 04 (cenário simulado)}
+
+\begin{longtable}{| l | l | l | l |}
+     \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!72}\textbf{SISTEMA DE GESTÃO DE BOVINOS}}  \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Ata de Reunião Nº 04}} \\ \hline
+         \cellcolor{gray!25}\textbf{Data:} & \multicolumn{3}{|l|}{01/12/2026} \\ \hline
+         \cellcolor{gray!25}\textbf{Hora Início:}    & 08h30    &    \cellcolor{gray!25}\textbf{Hora Término:}    &  10h00   \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Participantes:}} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Equipe Técnica:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cargo:}} \\ \hline
+         \multicolumn{2}{|l|}{Maria Eduarda de Oliveira Martins} & \multicolumn{2}{|l|}{Desenvolvedora} \\ \hline
+         \multicolumn{2}{|l|}{Marcos Antônio dos Santos de Lima} & \multicolumn{2}{|l|}{Desenvolvedor} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cliente e/ou Usuário:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Papel desempenhando no sistema:}} \\ \hline
+         \multicolumn{2}{|l|}{Fazendeiro (simulado)} & \multicolumn{2}{|l|}{Gerente do sistema} \\ \hline
+         \multicolumn{2}{|l|}{Funcionário (simulado)} & \multicolumn{2}{|l|}{Usuário operacional} \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Local da reunião:}} \\ \hline
+         \multicolumn{4}{|l|}{Simulação acadêmica.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Objetivo da reunião:}} \\
+         \multicolumn{2}{|l}{( ) Levantamento de Requisitos} & \multicolumn{2}{l|}{(X) Validação de Requisitos} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Descrição das atividades realizadas na reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Revisão das funcionalidades e regras de negócio para a documentação final: validação dos campos obrigatórios; bloqueio da data de nascimento futura no \textit{front-end} e no \textit{back-end}; consultas com filtros de pesquisa; distinção entre vacinados e pendentes; padronização do termo “Mortos”; cadastro de funcionários, convite por e-mail, permissões e atividades.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Atividades a serem realizadas para a próxima reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Concluir a revisão da documentação, verificar a implementação dos requisitos, realizar testes de integração e preparar a apresentação.}} \\ \hline
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{\textbf{Observações:} Cenário acadêmico simulado; a aprovação depende de validação posterior.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Data da próxima reunião:} 03/12/2026.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Assinatura:}} \\ \hline
+    \caption{Ata de Reunião 04 (cenário simulado).}
+    \label{tab:ata04}
+\end{longtable}
+\subsection{Ata de Reunião 05 -- Validação Final (planejada)}
+
+\begin{longtable}{| l | l | l | l |}
+     \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!72}\textbf{SISTEMA DE GESTÃO DE BOVINOS}}  \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Ata de Reunião Nº 05}} \\ \hline
+         \cellcolor{gray!25}\textbf{Data:} & \multicolumn{3}{|l|}{03/12/2026} \\ \hline
+         \cellcolor{gray!25}\textbf{Hora Início:}    & 15h30    &    \cellcolor{gray!25}\textbf{Hora Término:}    &  16h30   \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Participantes:}} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Equipe Técnica:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cargo:}} \\ \hline
+         \multicolumn{2}{|l|}{Maria Eduarda de Oliveira Martins} & \multicolumn{2}{|l|}{Desenvolvedora} \\ \hline
+         \multicolumn{2}{|l|}{Marcos Antônio dos Santos de Lima} & \multicolumn{2}{|l|}{Desenvolvedor} \\ \hline
+         \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Cliente e/ou Usuário:}} & \multicolumn{2}{|l|}{\cellcolor{gray!25}\textbf{Papel desempenhando no sistema:}} \\ \hline
+         \multicolumn{2}{|l|}{Fazendeiro (simulado)} & \multicolumn{2}{|l|}{Gerente do sistema} \\ \hline
+         \multicolumn{2}{|l|}{Funcionário (simulado)} & \multicolumn{2}{|l|}{Usuário operacional} \\ \hline
+         \multicolumn{4}{|l|}{\cellcolor{gray!25}\textbf{Local da reunião:}} \\ \hline
+         \multicolumn{4}{|l|}{Atividade planejada.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Objetivo da reunião:}} \\
+         \multicolumn{2}{|l}{( ) Levantamento de Requisitos} & \multicolumn{2}{l|}{(X) Validação de Requisitos} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Descrição das atividades realizadas na reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Conferência final da documentação e verificação da correspondência entre os requisitos especificados e as funcionalidades implementadas: autenticação e controle de acesso; cadastro e consulta dos bovinos; pastagens; alocação e movimentação; vacinações; medicamentos e manejo; funcionários; campos obrigatórios; persistência; integração; casos de uso e diagramas.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Atividades a serem realizadas para a próxima reunião:}} \\
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{Entrega da documentação em 04/12/2026 e apresentação à banca avaliadora em 09/12/2026.}} \\ \hline
+         \multicolumn{4}{|l|}{\parbox[t]{15cm}{\textbf{Observações:} Os resultados deverão ser registrados após a realização.}} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Data da próxima reunião:} 09/12/2026.} \\ \hline
+         \multicolumn{4}{|l|}{\textbf{Assinatura:}} \\ \hline
+    \caption{Ata de Reunião 05 -- Validação Final (planejada).}
+    \label{tab:ata05}
+\end{longtable}
